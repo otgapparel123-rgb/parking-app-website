@@ -19,7 +19,7 @@
 
 A fast, free, no-sign-in, zero-dependency marketing site that explains where ParkPact came from, shows the app in action, and paints a hopeful, ambitious picture of the future of parking. It is deliberately **more than an app landing page**: it is an interactive editorial experience.
 
-The site itself never asks for an account, email, location or payment. Every primary CTA opens the live app in a new tab. The one-tap simulator is a clearly labelled concept demo that runs without GPS.
+Browsing the site never requires an account, email, location or payment. Every primary CTA opens the live app in a new tab. The one-tap simulator is a clearly labelled concept demo that runs without GPS. The only form is an optional “founding host” list in the Earn section; its note explains that it saves on the device only (a concept form while host onboarding is built).
 
 ### The story, section by section
 
@@ -30,8 +30,9 @@ The site itself never asks for an account, email, location or payment. Every pri
 | 02 | **Where it came from** | The origin story: a small, familiar frustration → the founding question → a working app built in collaboration with Claude. |
 | 03 | **Meet ParkPact + any car band + The $3 Hold** | Four-step interactive phone demo (Find → Nearby → Approach → Parked), the inclusive promise “No Tesla? No problem.”, a bento of real app features, and **The $3 Hold** spotlight (in development) with its paid-hold simulator. |
 | 04 | **The time rebate** | A live calculator that turns minutes lost searching into hours, dinners and Saturday mornings you could get back. |
+| 05 | **Earn with your space** | A host-earnings calculator for driveways, church/club lots, office/shop lots and event-night spaces: hosts keep 73% of each booking (ParkPact 27%), with presets, sliders and a “founding hosts wanted” interest list (optional, saved on-device as a concept form). |
 | — | **Manifesto** | “Nobody grew up dreaming of circling the block.” |
-| 05 | **FAQ + footer** | Straight answers, including how paid holds work and whether you need a connected car (you don’t), plus the final CTA. |
+| 06 | **FAQ + footer** | Straight answers, including how paid holds work, how hosting works, and whether you need a connected car (you don’t), plus the final CTA. |
 
 The former “Horizons · future concepts” section (The Breathing Curb, Curb Relay, The Curbside Conductor, The 15-Minute Curb, The Dinner Clock) has been removed. The $3 Hold is the only future concept on the page and now lives inside the Meet ParkPact section.
 
@@ -104,6 +105,7 @@ work/                       Agent research/copy decks used while building (refer
 - **Time rebate calculator** — native range sliders, live outputs, three presets, transparent assumptions, `aria-valuetext` and debounced announcements. Outputs update for edge cases, e.g. 2 min × 1/week → 52 min back per year.
 - **The $3 Hold simulator** — inside the Meet ParkPact section (`#paid-hold`), drag the 0–10 minute slider or tap the Quick (3 min), Taking longer (7 min) and No-show (10 min) scenarios. Confirm arrival to see a free handoff (under 5:00), a paid hold (5:00–10:00: $3 → $2.40 holder / $0.60 ParkPact), or an auto-release at 10:00. Uses a polite live region and keyboard-friendly native range input.
 - **Mobile menu** — focus trap, Escape to close, body scroll lock, close-on-navigate.
+- **Earn calculator + host list** — native range sliders for price and monthly bookings, four space-type presets, a 73/27 host/platform split, live region announcements, and an optional host-interest form with validation and a friendly confirmation.
 - **Ticker** — pause/play control (WCAG 2.2.2), pauses on hover/focus, static wrapped text under reduced motion.
 - **Motion** — reveal-on-scroll, stat count-up and floats all respect `prefers-reduced-motion`.
 - **No-JS resilience** — all content and the phone/static state are visible; only the enhancements need JavaScript.
