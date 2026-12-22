@@ -1,0 +1,1257 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ParkPact — Tap once. Find parking. Be home for dinner.</title>
+  <meta name="description" content="People-powered parking for any car. Tap once to find a curb spot a driver is leaving — or earn from your empty driveway or lot. No sensors, no hardware.">
+  <meta name="theme-color" content="#F5F1EC">
+  <meta name="color-scheme" content="light">
+  <meta name="author" content="ParkPact">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ParkPact">
+  <meta property="og:title" content="ParkPact — Tap once. Find parking. Be home for dinner.">
+  <meta property="og:description" content="People-powered parking for any car. Tap once to find a curb spot a driver is leaving — or earn from your empty driveway or lot.">
+  <meta property="og:image" content="assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ParkPact — Tap once. Find parking. Be home for dinner.">
+  <meta name="twitter:description" content="People-powered parking for any car. Tap once to find a curb spot a driver is leaving — or earn from your empty driveway or lot.">
+  <meta name="twitter:image" content="assets/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "ParkPact",
+        "description": "People-powered parking. Tap once to find a curb spot a nearby driver is leaving.",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "ParkPact",
+        "applicationCategory": "TravelApplication",
+        "operatingSystem": "Web browser (installable PWA)",
+        "url": "https://parking-app-chz.pages.dev/",
+        "description": "ParkPact connects drivers leaving a curb spot with nearby drivers looking for parking. Tap once to find a spot, follow guidance to the open gap, and get on with your day.",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "creator": {
+          "@type": "Organization",
+          "name": "ParkPact"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-bar"></span></div>
+
+  <!-- Icon sprite -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.8c.6 5 3.4 7.8 8.4 8.4-5 .6-7.8 3.4-8.4 8.4-.6-5-3.4-7.8-8.4-8.4 5-.6 7.8-3.4 8.4-8.4Z"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2V6Z"/><path d="M9 4v14M15 6v14"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16v-4l2.2-5h11.6L20 12v4"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="17.5" r="1.2"/><circle cx="16.5" cy="17.5" r="1.2"/><path d="M5 12h14"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18.5" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><path d="M8.5 18.5H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.3 2"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8.5a6 6 0 0 0-12 0c0 6.5-3 6.5-3 8.5h18c0-2-3-2-3-8.5Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></symbol>
+    <symbol id="i-leave" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="m10 8 4 4-4 4M14 12H3"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14"/><path d="m14 4 4 4-4 4"/><path d="M20 16H6"/><path d="m10 12-4 4 4 4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 5v6h-6"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.6 12 20 12 20Z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M10.5 5.5h3M11 18.5h2"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3c2.8 2.5 4.2 5.5 4.2 9s-1.4 6.5-4.2 9c-2.8-2.5-4.2-5.5-4.2-9S9.2 5.5 12 3Z"/></symbol>
+    <symbol id="i-pause-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 8.5v7M14.5 8.5v7"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.3c-.5-.8-1.5-1.3-2.8-1.3-1.8 0-3 .9-3 2.2 0 3 6 1.4 6 4.2 0 1.3-1.2 2.2-3 2.2-1.4 0-2.5-.5-3.1-1.4M12 6.2v11.6"/></symbol>
+  </svg>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="#top" aria-label="ParkPact — back to top">
+        <img class="brand-mark" src="assets/parkpact-icon.svg" width="40" height="40" alt="">
+        <span class="brand-word">ParkPact</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#problem" data-nav>Problem</a>
+        <a href="#origin" data-nav>The idea</a>
+        <a href="#app" data-nav>The app</a>
+        <a href="#earn" data-nav>Earn</a>
+        <a href="#faq" data-nav>Questions</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-small nav-cta" href="https://parking-app-chz.pages.dev/" target="_blank" rel="noopener noreferrer" data-app-link>
+          Open app <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg><span class="sr-only"> (opens in a new tab)</span>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <span class="menu-toggle-label">Menu</span>
+          <svg class="icon menu-toggle-icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-labelledby="mobile-menu-title" hidden>
+    <div class="mobile-menu-inner">
+      <div class="mobile-menu-top">
+        <span class="mobile-menu-kicker" id="mobile-menu-title">Where to?</span>
+        <button class="mobile-menu-close" id="mobile-menu-close" type="button" aria-label="Close menu">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <nav class="mobile-nav" aria-label="Mobile">
+        <a href="#problem"><span>01</span> The problem</a>
+        <a href="#origin"><span>02</span> Where it came from</a>
+        <a href="#app"><span>03</span> The app</a>
+        <a href="#earn" class="mobile-nav-earn"><span>04</span> Earn with your space</a>
+        <a href="#time"><span>05</span> The time rebate</a>
+        <a href="#faq"><span>06</span> Questions</a>
+      </nav>
+      <div class="mobile-menu-actions">
+        <a class="btn btn-primary btn-block" href="https://parking-app-chz.pages.dev/" target="_blank" rel="noopener noreferrer" data-app-link>
+          Open ParkPact <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg><span class="sr-only"> (opens in a new tab)</span>
+        </a>
+        <a class="btn btn-ghost btn-block" href="#earn">
+          Earn with your space <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+        </a>
+        <a class="btn btn-ghost btn-block" href="#simulator" data-try-tap>
+          Try the tap <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+        </a>
+        <p class="mobile-menu-note">Free to use. No sign-up on this site.</p>
+      </div>
+      <p class="mobile-menu-signoff">Tap once. Find parking.</p>
+    </div>
+  </div>
+
+  <div class="page" id="top">
+    <main id="main-content">
+
+      <!-- HERO -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-atmosphere" aria-hidden="true">
+          <span class="orb orb--1"></span>
+          <span class="orb orb--2"></span>
+          <span class="orb orb--3"></span>
+          <span class="hero-grid"></span>
+        </div>
+        <div class="container hero-grid-layout">
+          <div class="hero-copy">
+            <p class="eyebrow hero-eyebrow" data-reveal>
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              People-powered parking
+            </p>
+            <h1 class="hero-title" id="hero-title" data-reveal>
+              <span class="hero-line">Tap once.</span>
+              <span class="hero-line">Find parking.</span>
+              <span class="hero-line hero-line--serif">Be home for dinner.</span>
+            </h1>
+            <p class="hero-sub" data-reveal>
+              When drivers leave a curb spot, they open it for someone nearby.
+              <span class="hero-sub-strong">Less circling. More of your day</span> — and the last 100 meters, handled.
+            </p>
+            <div class="hero-actions" data-reveal>
+              <div class="hero-action">
+                <a class="btn btn-primary btn-large" href="https://parking-app-chz.pages.dev/" target="_blank" rel="noopener noreferrer" data-app-link>
+                  Open ParkPact <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg><span class="sr-only"> (opens in a new tab)</span>
+                </a>
+                <span class="hero-action-note">Free to use. Opens the app.</span>
+              </div>
+              <div class="hero-action">
+                <a class="btn btn-secondary btn-large" href="#simulator" data-try-tap>
+                  Try the tap <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+                </a>
+                <span class="hero-action-note">2-second concept demo.</span>
+              </div>
+            </div>
+            <p class="hero-host-link" data-reveal>
+              Own a driveway or lot? <a href="#earn">Earn with your space <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></a>
+              <span>Turn empty hours into income — you keep 73%.</span>
+            </p>
+          </div>
+
+          <!-- One-tap simulator -->
+          <div class="hero-demo" id="simulator" role="region" aria-labelledby="sim-title" aria-describedby="sim-note" tabindex="-1" data-reveal>
+            <div class="tap-console" id="sim-console" data-state="idle">
+              <div class="sim-top">
+                <div class="sim-top-title">
+                  <img src="assets/parkpact-icon.svg" width="26" height="26" alt="">
+                  <h2 id="sim-title">One-tap simulator</h2>
+                </div>
+                <span class="sim-badge"><i aria-hidden="true"></i>Concept simulation</span>
+              </div>
+
+              <div class="sim-stage" id="sim-stage" aria-busy="false">
+                <svg class="sim-map" viewBox="0 0 560 440" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+                  <defs>
+                    <pattern id="sim-dot-pattern" width="26" height="26" patternUnits="userSpaceOnUse">
+                      <circle cx="1.5" cy="1.5" r="1.1" fill="#9A6BFF" opacity=".2"/>
+                    </pattern>
+                    <linearGradient id="sim-route-grad" x1="280" y1="340" x2="470" y2="150" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#9A6BFF"/>
+                      <stop offset="1" stop-color="#3EE08F"/>
+                    </linearGradient>
+                    <filter id="sim-glow" x="-80%" y="-80%" width="260%" height="260%">
+                      <feGaussianBlur stdDeviation="9"/>
+                    </filter>
+                  </defs>
+                  <rect width="560" height="440" fill="#120C24"/>
+                  <rect width="560" height="440" fill="url(#sim-dot-pattern)"/>
+                  <!-- city blocks -->
+                  <g fill="#1A1233" stroke="#2D2054" stroke-width="1.4">
+                    <rect x="26" y="24" width="122" height="94" rx="16"/>
+                    <rect x="204" y="24" width="172" height="94" rx="16"/>
+                    <rect x="432" y="24" width="106" height="94" rx="16"/>
+                    <rect x="26" y="174" width="122" height="88" rx="16"/>
+                    <rect x="204" y="174" width="172" height="88" rx="16"/>
+                    <rect x="432" y="174" width="106" height="88" rx="16"/>
+                    <rect x="26" y="318" width="122" height="98" rx="16"/>
+                    <rect x="204" y="318" width="172" height="98" rx="16"/>
+                    <rect x="432" y="318" width="106" height="98" rx="16"/>
+                  </g>
+                  <!-- roads -->
+                  <g fill="none" stroke="#241A46" stroke-width="28" stroke-linecap="round">
+                    <path d="M0 146H560"/><path d="M0 290H560"/><path d="M176 0V440"/><path d="M404 0V440"/>
+                  </g>
+                  <g fill="none" stroke="#6A54B8" stroke-width="1.4" stroke-dasharray="7 10" opacity=".5">
+                    <path d="M0 146H560"/><path d="M0 290H560"/><path d="M176 0V440"/><path d="M404 0V440"/>
+                  </g>
+                  <!-- parked cars -->
+                  <g fill="#C8B8FF" opacity=".3">
+                    <rect x="54" y="134" width="22" height="9" rx="4.5"/><rect x="86" y="134" width="22" height="9" rx="4.5"/><rect x="118" y="134" width="22" height="9" rx="4.5"/>
+                    <rect x="222" y="134" width="22" height="9" rx="4.5"/><rect x="254" y="134" width="22" height="9" rx="4.5"/>
+                    <rect x="314" y="278" width="22" height="9" rx="4.5"/><rect x="346" y="278" width="22" height="9" rx="4.5"/>
+                    <rect x="70" y="278" width="22" height="9" rx="4.5"/><rect x="102" y="278" width="22" height="9" rx="4.5"/>
+                  </g>
+                  <!-- route -->
+                  <path class="sim-route" id="sim-route" d="M280 334V290H404V146H470V158" fill="none" stroke="url(#sim-route-grad)" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="9 11"/>
+                  <!-- you -->
+                  <g transform="translate(280 338)">
+                    <circle r="18" fill="#6B2FEB" opacity=".28"/>
+                    <circle r="8.5" fill="#6B2FEB" stroke="#F7F3EC" stroke-width="3"/>
+                    <text x="0" y="34" text-anchor="middle" class="sim-map-label">YOU</text>
+                  </g>
+                  <!-- open spot -->
+                  <g class="sim-spot">
+                    <circle cx="470" cy="136" r="44" fill="#3EE08F" opacity=".25" filter="url(#sim-glow)"/>
+                    <circle cx="470" cy="136" r="24" fill="none" stroke="#3EE08F" stroke-width="2" opacity=".65" class="sim-spot-ring"/>
+                    <circle cx="470" cy="136" r="14" fill="#3EE08F"/>
+                    <text x="470" y="141" text-anchor="middle" font-size="14" font-weight="800" fill="#07130D" font-family="DM Sans, sans-serif">P</text>
+                    <rect x="430" y="78" width="80" height="24" rx="12" fill="#F7F3EC"/>
+                    <text x="470" y="94" text-anchor="middle" class="sim-map-tag">OPEN SPOT</text>
+                  </g>
+                </svg>
+
+                <div class="sim-radar" aria-hidden="true">
+                  <span class="sim-radar-sweep"></span>
+                  <span class="sim-radar-ring"></span>
+                  <span class="sim-radar-ring"></span>
+                  <span class="sim-radar-ring"></span>
+                </div>
+
+                <div class="sim-copy">
+                  <p class="sim-kicker">Block scan · simulated</p>
+                  <h3 class="sim-headline" id="sim-headline">Ready when you are.</h3>
+                  <p class="sim-support" id="sim-support">Press Find parking to sweep the nearby blocks and see what one tap sets in motion.</p>
+                  <div class="sim-dots" id="sim-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                </div>
+
+                <div class="sim-result" id="sim-result" hidden>
+                  <div class="sim-result-time">
+                    <span class="sim-result-label">Time reclaimed</span>
+                    <strong class="sim-result-value"><span aria-hidden="true">4 min 12 sec</span><span class="sr-only">4 minutes 12 seconds</span></strong>
+                  </div>
+                  <div class="sim-result-copy">
+                    <p class="sim-result-payoff">One more bedtime story — voices and all.</p>
+                    <p class="sim-result-basis">Illustrative example: 5 minutes circling becomes 48 seconds to park.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sim-controls">
+                <div class="sim-primary-slot">
+                  <button class="btn btn-find" id="sim-find" type="button" aria-describedby="sim-note">
+                    <svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>
+                    <span id="sim-find-label">Find parking</span>
+                  </button>
+                  <a class="btn btn-find btn-found-link" id="sim-open" href="https://parking-app-chz.pages.dev/" target="_blank" rel="noopener noreferrer" data-app-link hidden>
+                    <span>Open ParkPact</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg>
+                    <span class="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </div>
+                <button class="sim-again" id="sim-again" type="button" hidden>
+                  <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+                  Run it again
+                </button>
+                <p class="sim-hint" id="sim-hint">No GPS. No sign-up. Just press the button.</p>
+              </div>
+            </div>
+            <p class="sim-note" id="sim-note">Concept simulation, not live parking data. Runs without GPS or location access.</p>
+            <p id="sim-live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+          </div>
+        </div>
+
+        <!-- Trust strip -->
+        <div class="container trust-wrap" data-reveal>
+          <h2 class="sr-only" id="trust-title">Good to know</h2>
+          <ul class="trust-strip" aria-labelledby="trust-title">
+            <li>
+              <span class="trust-icon" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+              <p><strong>Free to use.</strong><span>Open the app and go.</span></p>
+            </li>
+            <li>
+              <span class="trust-icon" aria-hidden="true"><svg class="icon"><use href="#i-scan"></use></svg></span>
+              <p><strong>No sign-up here.</strong><span>No forms. No email. Just explore.</span></p>
+            </li>
+            <li>
+              <span class="trust-icon" aria-hidden="true"><svg class="icon"><use href="#i-car"></use></svg></span>
+              <p><strong>Any car counts.</strong><span>No sensors, no new-car tech. Spots are opened by drivers like you.</span></p>
+            </li>
+            <li>
+              <span class="trust-icon" aria-hidden="true"><svg class="icon"><use href="#i-pin"></use></svg></span>
+              <p><strong>Simulation, not GPS.</strong><span>The one-tap demo runs right here.</span></p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Ticker -->
+      <section class="ticker-section" aria-label="Why parking should feel different">
+        <div class="ticker" id="ticker">
+          <div class="ticker-viewport">
+            <div class="ticker-track" aria-hidden="true">
+              <span>The last 100 meters shouldn’t cost you the evening.</span><i>✦</i>
+              <span>Less circling. More dinner on the table.</span><i>✦</i>
+              <span>One driver leaves. Another arrives. That’s the whole idea.</span><i>✦</i>
+              <span>More time with your people. Less time around the block.</span><i>✦</i>
+              <span>No Tesla required. Your Honda Pilot counts.</span><i>✦</i>
+              <span>Five minutes free. Three dollars to hold.</span><i>✦</i>
+              <span>Tap once. Find parking.</span><i>✦</i>
+              <span>The last 100 meters shouldn’t cost you the evening.</span><i>✦</i>
+              <span>Less circling. More dinner on the table.</span><i>✦</i>
+              <span>One driver leaves. Another arrives. That’s the whole idea.</span><i>✦</i>
+              <span>More time with your people. Less time around the block.</span><i>✦</i>
+              <span>No Tesla required. Your Honda Pilot counts.</span><i>✦</i>
+              <span>Five minutes free. Three dollars to hold.</span><i>✦</i>
+              <span>Tap once. Find parking.</span><i>✦</i>
+            </div>
+          </div>
+          <button class="ticker-toggle" id="ticker-toggle" type="button" aria-label="Pause the scrolling text" aria-pressed="false">
+            <svg class="icon ticker-icon-pause" aria-hidden="true"><use href="#i-pause"></use></svg>
+            <svg class="icon ticker-icon-play" aria-hidden="true"><use href="#i-play"></use></svg>
+            <span class="ticker-toggle-label">Pause</span>
+          </button>
+        </div>
+        <p class="sr-only">The last 100 meters shouldn’t cost you the evening. Less circling. More dinner on the table. One driver leaves. Another arrives. That’s the whole idea. More time with your people. Less time around the block. No Tesla required. Your Honda Pilot counts. Five minutes free. Three dollars to hold. Tap once. Find parking.</p>
+      </section>
+
+      <!-- 01 PROBLEM -->
+      <section class="section problem" id="problem" aria-labelledby="problem-title">
+        <div class="container">
+          <div class="section-head section-head--dark" data-reveal>
+            <p class="eyebrow eyebrow--light"><span class="eyebrow-num">01</span> The last 100 meters</p>
+            <h2 class="section-title section-title--xl" id="problem-title">We can map the whole planet. <em>So why are we still circling the block?</em></h2>
+          </div>
+
+          <div class="problem-layout">
+            <div class="problem-copy" data-reveal>
+              <p class="lead">You know the ritual. One more lap. One more maybe. One more block. The meeting has started without you. The table is nearly ready. The kids are asking if we’re there yet.</p>
+              <p>All that time isn’t gone. It’s just been spent driving in circles — burning fuel, patience and the best part of the evening.</p>
+              <p class="problem-kicker"><span>Now imagine the spot found you first.</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></p>
+            </div>
+
+            <div class="stats" data-reveal>
+              <article class="stat-card">
+                <div class="stat-top">
+                  <span class="stat-label">U.S. average</span>
+                  <span class="stat-source">INRIX · 2017</span>
+                </div>
+                <p class="stat-figure"><span class="stat-num" data-count="17">17</span><span class="stat-unit">hrs</span></p>
+                <p class="stat-desc">a year, per driver, spent searching for parking.</p>
+              </article>
+              <article class="stat-card stat-card--violet">
+                <div class="stat-top">
+                  <span class="stat-label">New York City</span>
+                  <span class="stat-source">INRIX · 2017</span>
+                </div>
+                <p class="stat-figure"><span class="stat-num" data-count="107">107</span><span class="stat-unit">hrs</span></p>
+                <p class="stat-desc">a year in the city that never stops looking. Los Angeles: 85. San Francisco: 83.</p>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top">
+                  <span class="stat-label">Downtown traffic</span>
+                  <span class="stat-source">Shoup · 2007</span>
+                </div>
+                <p class="stat-figure"><span class="stat-prefix">~</span><span class="stat-num" data-count="30">30</span><span class="stat-unit">%</span></p>
+                <p class="stat-desc">of cars in congested downtowns can be drivers who have already arrived — cruising for a curb spot.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="problem-foot" data-reveal>
+            <p class="problem-quote">In one 15-block Los Angeles district, the average search was <strong>3.3 minutes and half a mile</strong> — about 2.5 laps around the block.</p>
+            <p class="source-note">Sources: <a href="https://inrix.com/press-releases/parking-pain-us/" target="_blank" rel="noopener noreferrer">INRIX Research, “Searching for Parking Costs Americans $73 Billion a Year” (2017)</a>; <a href="https://accessmagazine.org/spring-2007/cruising-parking/" target="_blank" rel="noopener noreferrer">Donald Shoup, “Cruising for Parking,” ACCESS No. 30 (2007)</a>. Averages drawn from surveys and cruising studies; search time varies widely by city and block.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 ORIGIN -->
+      <section class="section origin" id="origin" aria-labelledby="origin-title">
+        <div class="container origin-layout">
+          <div class="origin-aside" data-reveal>
+            <p class="eyebrow"><span class="eyebrow-num">02</span> Where it came from</p>
+            <h2 class="section-title" id="origin-title">The last <em>100 meters.</em></h2>
+            <div class="origin-quote">
+              <svg class="origin-quote-mark" aria-hidden="true" viewBox="0 0 48 36"><path d="M0 36V20.6C0 9.2 5.9 2.4 17.6 0l2.1 5.7c-6.1 2.3-9.2 6.2-9.4 11.6H21V36Zm26 0V20.6C26 9.2 31.9 2.4 43.6 0l2.1 5.7c-6.1 2.3-9.2 6.2-9.4 11.6H48V36Z" fill="currentColor"/></svg>
+              <p>Finding parking should be as simple as pressing a button.</p>
+              <span>The brief behind ParkPact</span>
+            </div>
+            <p class="origin-caption"><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg> Built with Claude — from a founding question to a working app.</p>
+          </div>
+
+          <div class="origin-main">
+            <div class="origin-story" data-reveal>
+              <p class="origin-lead">Every trip ends the same way. You arrive, and the last 100 meters are left to luck. You can summon a car to your door and map the whole planet, but you still circle the block hoping a space opens up.</p>
+              <p>That is where ParkPact started — with a small, familiar frustration. The minutes spent circling are not just wasted fuel. They are minutes not spent with family, not spent starting the evening. Finding parking should be as simple as pressing a button to scan for open spots.</p>
+              <p>So we asked the founding question: <strong>what if a driver leaving a spot could hand it straight to the driver who needs it?</strong> Tap once, claim the spot, follow the guidance, park. One driver’s ending becomes another driver’s beginning.</p>
+              <p>And why now? Building a real product used to take a team and months. With AI, one person with a clear question — and Claude as a collaborator — can go from a sketch to a working app. That shift is what made ParkPact possible.</p>
+            </div>
+
+            <ol class="build-steps" aria-label="How ParkPact came to life">
+              <li class="build-step" data-reveal>
+                <span class="build-num">01</span>
+                <div>
+                  <h3>The noticing</h3>
+                  <p>The last 100 meters of every trip were still a gamble.</p>
+                </div>
+              </li>
+              <li class="build-step" data-reveal>
+                <span class="build-num">02</span>
+                <div>
+                  <h3>The brief</h3>
+                  <p>What if an open spot went straight to the next driver who needed it?</p>
+                </div>
+              </li>
+              <li class="build-step" data-reveal>
+                <span class="build-num">03</span>
+                <div>
+                  <h3>The app</h3>
+                  <p>Tap, claim, follow, park — built in collaboration with Claude.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 APP -->
+      <section class="section app-showcase" id="app" aria-labelledby="app-title">
+        <div class="container">
+          <div class="section-head section-head--dark section-head--split" data-reveal>
+            <div>
+              <p class="eyebrow eyebrow--light"><span class="eyebrow-num">03</span> Meet ParkPact</p>
+              <h2 class="section-title" id="app-title">Parking is a handoff, <em>not a hunt.</em></h2>
+            </div>
+            <p class="section-dek">ParkPact connects drivers leaving a curb spot with drivers looking for one nearby. One shares the opening, one claims it, and a parking spot changes hands. <strong>Tap through the four steps below.</strong></p>
+          </div>
+
+          <div class="product-layout">
+            <!-- Phone -->
+            <div class="phone-stage" data-reveal>
+              <span class="phone-glow" aria-hidden="true"></span>
+              <div class="float-chip float-chip--live" aria-hidden="true"><i></i> Spot open · leaving in 2 min</div>
+              <div class="float-chip float-chip--points" aria-hidden="true"><svg class="icon"><use href="#i-spark"></use></svg> +10 helper points</div>
+              <div class="phone" id="phone" data-screen="find" aria-hidden="true">
+                <div class="phone-screen">
+
+                  <!-- Screen: Find -->
+                  <div class="app-screen app-screen--find is-active" data-screen="find">
+                    <div class="ph-status"><span>9:41</span><span class="ph-status-icons"><i></i><i></i><i></i></span></div>
+                    <div class="ph-island"></div>
+                    <div class="ph-find">
+                      <div class="ph-topline">
+                        <img src="assets/parkpact-icon.svg" width="32" height="32" alt="">
+                        <div class="ph-hi"><span>Good afternoon, Maya</span><strong>Let’s get you parked.</strong></div>
+                        <div class="ph-avatar">M</div>
+                      </div>
+                      <div class="ph-find-stage">
+                        <span class="ph-orbit ph-orbit--1"></span>
+                        <span class="ph-orbit ph-orbit--2"></span>
+                        <span class="ph-orbit ph-orbit--3"></span>
+                        <div class="ph-find-circle">
+                          <svg viewBox="0 0 24 24" class="ph-find-pin"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+                          <strong>Find parking</strong>
+                          <span>Tap once</span>
+                        </div>
+                        <div class="ph-open-chip"><i></i> 3 open spots nearby</div>
+                      </div>
+                      <div class="ph-modes">
+                        <div class="ph-mode ph-mode--on">
+                          <span class="ph-mode-ico"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+                          <div><strong>Find parking</strong><span>I need a spot</span></div>
+                        </div>
+                        <div class="ph-mode">
+                          <span class="ph-mode-ico"><svg viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="m10 8 4 4-4 4M14 12H3"/></svg></span>
+                          <div><strong>I’m leaving</strong><span>Free up my spot</span></div>
+                        </div>
+                      </div>
+                      <p class="ph-helper">We’ll watch nearby blocks for open spots.</p>
+                    </div>
+                    <div class="ph-home-bar"></div>
+                  </div>
+
+                  <!-- Screen: Nearby -->
+                  <div class="app-screen app-screen--nearby" data-screen="nearby">
+                    <div class="ph-status"><span>9:41</span><span class="ph-status-icons"><i></i><i></i><i></i></span></div>
+                    <div class="ph-island"></div>
+                    <div class="ph-map-head">
+                      <span class="ph-round-btn"><svg viewBox="0 0 24 24" class="ph-ico"><path d="m15 6-6 6 6 6"/></svg></span>
+                      <div><strong>Near you</strong><span>Within 1,000 ft</span></div>
+                      <span class="ph-count-pill">3 open spots</span>
+                    </div>
+                    <div class="ph-map">
+                      <svg viewBox="0 0 304 420" preserveAspectRatio="xMidYMid slice" class="ph-map-svg">
+                        <rect width="304" height="420" fill="#DCD4F3"/>
+                        <g fill="#F7F4EF" stroke="#CFC3EC" stroke-width="1.2">
+                          <rect x="18" y="18" width="78" height="92" rx="12"/>
+                          <rect x="122" y="18" width="78" height="92" rx="12"/>
+                          <rect x="226" y="18" width="64" height="92" rx="12"/>
+                          <rect x="18" y="136" width="78" height="104" rx="12"/>
+                          <rect x="122" y="136" width="78" height="104" rx="12"/>
+                          <rect x="226" y="136" width="64" height="104" rx="12"/>
+                          <rect x="18" y="266" width="78" height="132" rx="12"/>
+                          <rect x="122" y="266" width="78" height="132" rx="12"/>
+                          <rect x="226" y="266" width="64" height="132" rx="12"/>
+                        </g>
+                        <rect x="128" y="142" width="66" height="92" rx="12" fill="#DFF7E9" stroke="#B9E8CE"/>
+                        <g stroke="#C6B9E7" stroke-width="1.4" stroke-dasharray="5 7" opacity=".9">
+                          <path d="M109 0V420"/><path d="M209 0V420"/><path d="M0 123H304"/><path d="M0 253H304"/>
+                        </g>
+                        <circle cx="150" cy="224" r="112" fill="#6B2FEB" fill-opacity=".07" stroke="#6B2FEB" stroke-width="1.7" stroke-dasharray="5 7"/>
+                        <text x="150" y="118" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#6B2FEB" opacity=".65" font-family="DM Sans, sans-serif">SEARCH RADIUS</text>
+                        <text x="38" y="160" font-size="7.5" font-weight="700" letter-spacing="1.3" fill="#8A7EA8" font-family="DM Sans, sans-serif" transform="rotate(-90 38 160)">ELM STREET</text>
+                      </svg>
+                      <span class="ph-you-dot"><i></i></span>
+                      <span class="ph-map-pin ph-map-pin--one"><i></i><span>Leaving now</span></span>
+                      <span class="ph-map-pin ph-map-pin--two"><i></i><span>2 min</span></span>
+                      <span class="ph-map-pin ph-map-pin--sel"><i></i><span>Open spot</span></span>
+                    </div>
+                    <div class="ph-spot-card">
+                      <div class="ph-spot-tag"><i></i> Open spot · leaving now</div>
+                      <div class="ph-spot-title"><strong>Elm Street · north curb</strong><span>Jordan is leaving now.</span></div>
+                      <div class="ph-eta-row">
+                        <span><svg viewBox="0 0 24 24" class="ph-ico"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.3 2"/></svg> 3 min drive</span>
+                        <span><svg viewBox="0 0 24 24" class="ph-ico"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg> 2 min walk</span>
+                      </div>
+                      <p class="ph-private">Exact curb shown once you’re close.</p>
+                      <span class="ph-claim-btn">Claim this spot</span>
+                    </div>
+                    <div class="ph-home-bar"></div>
+                  </div>
+
+                  <!-- Screen: Approach -->
+                  <div class="app-screen app-screen--approach" data-screen="approach">
+                    <div class="ph-status ph-status--dark"><span>9:41</span><span class="ph-status-icons"><i></i><i></i><i></i></span></div>
+                    <div class="ph-island"></div>
+                    <div class="ph-approach-hud">
+                      <div class="ph-turn">
+                        <span class="ph-turn-ico"><svg viewBox="0 0 24 24" class="ph-ico"><path d="M7 19V9a4 4 0 0 1 4-4h6"/><path d="m14 2 3 3-3 3"/></svg></span>
+                        <div><strong>Turn right onto Elm</strong><span>in 200 ft · then follow the glow</span></div>
+                      </div>
+                      <div class="ph-held"><i></i> Spot held for you <span>120 m</span></div>
+                    </div>
+                    <div class="ph-street">
+                      <svg viewBox="0 0 304 300" preserveAspectRatio="xMidYMid slice" class="ph-street-svg" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="st-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1B1235"/><stop offset=".5" stop-color="#120D24"/><stop offset="1" stop-color="#0A0714"/></linearGradient>
+                          <linearGradient id="st-road" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#261B46"/><stop offset="1" stop-color="#17102D"/></linearGradient>
+                          <linearGradient id="st-gap" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3EE08F" stop-opacity=".55"/><stop offset="1" stop-color="#3EE08F" stop-opacity=".12"/></linearGradient>
+                          <filter id="st-blur"><feGaussianBlur stdDeviation="7"/></filter>
+                          <radialGradient id="st-skyline-glow" cx="50%" cy="50%" r="50%"><stop stop-color="#6B2FEB" stop-opacity=".55"/><stop offset="1" stop-color="#6B2FEB" stop-opacity="0"/></radialGradient>
+                        </defs>
+                        <rect width="304" height="300" fill="#120D24"/>
+                        <ellipse cx="152" cy="66" rx="150" ry="52" fill="url(#st-skyline-glow)"/>
+                        <g fill="#1C1436">
+                          <rect x="4" y="38" width="34" height="48" rx="4"/><rect x="42" y="24" width="28" height="62" rx="4"/><rect x="74" y="46" width="36" height="40" rx="4"/>
+                          <rect x="198" y="42" width="30" height="44" rx="4"/><rect x="232" y="26" width="34" height="60" rx="4"/><rect x="270" y="44" width="30" height="42" rx="4"/>
+                        </g>
+                        <g fill="#9A6BFF" opacity=".55">
+                          <rect x="12" y="48" width="4" height="4" rx="1"/><rect x="24" y="60" width="4" height="4" rx="1"/><rect x="50" y="36" width="4" height="4" rx="1"/><rect x="58" y="52" width="4" height="4" rx="1"/><rect x="84" y="56" width="4" height="4" rx="1"/>
+                          <rect x="206" y="52" width="4" height="4" rx="1"/><rect x="240" y="38" width="4" height="4" rx="1"/><rect x="252" y="56" width="4" height="4" rx="1"/><rect x="280" y="56" width="4" height="4" rx="1"/>
+                        </g>
+                        <path d="M124 76 H180 L320 300 H-16 Z" fill="url(#st-road)"/>
+                        <path d="M124 76 L-16 300 M180 76 L320 300" stroke="#4A3980" stroke-width="2"/>
+                        <path d="M116 76 L-44 300 M188 76 L348 300" stroke="#8E78C9" stroke-width="2" opacity=".35"/>
+                        <path d="M152 100 V300" stroke="#C9B8FF" stroke-width="2.4" stroke-dasharray="12 14" opacity=".45"/>
+                        <g>
+                          <g transform="translate(100 132)"><rect x="-20" y="-16" width="40" height="34" rx="10" fill="#2B2050" stroke="#6B579E"/><rect x="-13" y="-10" width="26" height="12" rx="5" fill="#4A387D"/></g>
+                          <g transform="translate(78 184)"><rect x="-27" y="-20" width="54" height="42" rx="13" fill="#2B2050" stroke="#6B579E"/><rect x="-18" y="-12" width="36" height="15" rx="6" fill="#4A387D"/></g>
+                          <g transform="translate(48 258)"><rect x="-36" y="-25" width="72" height="52" rx="16" fill="#2B2050" stroke="#6B579E"/><rect x="-24" y="-16" width="48" height="18" rx="7" fill="#4A387D"/></g>
+                        </g>
+                        <g>
+                          <g transform="translate(218 132)"><rect x="-20" y="-16" width="40" height="34" rx="10" fill="#2B2050" stroke="#6B579E"/><rect x="-13" y="-10" width="26" height="12" rx="5" fill="#4A387D"/></g>
+                          <g transform="translate(252 192)"><rect x="-30" y="-20" width="60" height="42" rx="13" fill="#2B2050" stroke="#6B579E"/><rect x="-20" y="-12" width="40" height="15" rx="6" fill="#4A387D"/></g>
+                          <g transform="translate(300 268)"><rect x="-40" y="-26" width="80" height="54" rx="17" fill="#2B2050" stroke="#6B579E"/><rect x="-27" y="-17" width="54" height="19" rx="7" fill="#4A387D"/></g>
+                        </g>
+                        <g>
+                          <ellipse cx="244" cy="158" rx="38" ry="44" fill="#3EE08F" opacity=".25" filter="url(#st-blur)"/>
+                          <path d="M214 142 L274 134 L288 160 L218 172 Z" fill="url(#st-gap)" stroke="#3EE08F" stroke-width="2.6"/>
+                          <path d="M222 160 L282 150" stroke="#3EE08F" stroke-width="2" opacity=".7"/>
+                        </g>
+                        <g transform="translate(244 96)">
+                          <circle r="15" fill="#3EE08F"/><text y="4.5" text-anchor="middle" font-size="14" font-weight="800" fill="#07130D" font-family="DM Sans, sans-serif">P</text>
+                          <path d="M0 15 V32" stroke="#3EE08F" stroke-width="2" stroke-dasharray="3 4"/>
+                          <rect x="-34" y="-36" width="68" height="18" rx="9" fill="#F7F3EC"/>
+                          <text y="-23.5" text-anchor="middle" font-size="8" font-weight="800" letter-spacing=".9" fill="#0B0A12" font-family="DM Sans, sans-serif">YOUR SPOT</text>
+                        </g>
+                        <g transform="translate(152 284)">
+                          <ellipse cx="0" cy="8" rx="57" ry="20" fill="#000" opacity=".45"/>
+                          <rect x="-46" y="-34" width="92" height="64" rx="24" fill="#3B2C66" stroke="#9A82D9" stroke-width="2"/>
+                          <rect x="-31" y="-24" width="62" height="24" rx="11" fill="#17102D" stroke="#6F59B0"/>
+                          <rect x="-39" y="-6" width="16" height="6" rx="3" fill="#FF5C7A"/>
+                          <rect x="23" y="-6" width="16" height="6" rx="3" fill="#FF5C7A"/>
+                          <rect x="-31" y="18" width="62" height="6" rx="3" fill="#8D74D0" opacity=".5"/>
+                        </g>
+                      </svg>
+                    </div>
+                    <div class="ph-approach-card">
+                      <div>
+                        <span class="ph-approach-eyebrow">Open gap · right side</span>
+                        <strong>Follow the green gap.</strong>
+                        <p>Confirm the handoff once you’re at the curb.</p>
+                      </div>
+                      <span class="ph-claim-btn ph-claim-btn--green">I’m parked</span>
+                    </div>
+                    <div class="ph-home-bar ph-home-bar--light"></div>
+                  </div>
+
+                  <!-- Screen: Parked -->
+                  <div class="app-screen app-screen--parked" data-screen="parked">
+                    <div class="ph-status"><span>9:41</span><span class="ph-status-icons"><i></i><i></i><i></i></span></div>
+                    <div class="ph-island"></div>
+                    <div class="ph-parked">
+                      <div class="ph-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                      <div class="ph-check"><svg viewBox="0 0 24 24" class="ph-ico"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+                      <span class="ph-parked-eyebrow">Handoff complete</span>
+                      <h3>You’re parked.</h3>
+                      <p>Handoff confirmed with Jordan.</p>
+
+                      <div class="ph-points-card">
+                        <div class="ph-points-top"><span>Helper points earned</span><svg viewBox="0 0 24 24" class="ph-ico"><path d="M12 2.8c.6 5 3.4 7.8 8.4 8.4-5 .6-7.8 3.4-8.4 8.4-.6-5-3.4-7.8-8.4-8.4 5-.6 7.8-3.4 8.4-8.4Z"/></svg></div>
+                        <strong>+10</strong>
+                        <p>Jordan earned them for passing the spot on.</p>
+                      </div>
+
+                      <div class="ph-alert-card">
+                        <span class="ph-alert-ico"><svg viewBox="0 0 24 24" class="ph-ico"><path d="M18 8.5a6 6 0 0 0-12 0c0 6.5-3 6.5-3 8.5h18c0-2-3-2-3-8.5Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></span>
+                        <div>
+                          <span class="ph-alert-eyebrow">Move-by alert</span>
+                          <strong>Street cleaning starts soon</strong>
+                          <span class="ph-alert-time">Move by 8:00 AM · Elm Street</span>
+                        </div>
+                      </div>
+
+                      <div class="ph-walk-row">
+                        <span class="ph-walk-btn"><svg viewBox="0 0 24 24" class="ph-ico"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg> Walk back to my car</span>
+                        <span class="ph-walk-meta">Elm Street · north curb · 4 min walk</span>
+                      </div>
+                      <p class="ph-loop">Leaving later? Tap <strong>I’m leaving</strong> to pass the spot on.</p>
+                    </div>
+                    <div class="ph-home-bar"></div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+            <!-- Steps -->
+            <div class="steps-panel" data-reveal>
+              <p class="steps-kicker">The four-step handoff <span>· sample demo</span></p>
+              <div class="step-tabs" role="tablist" aria-label="How ParkPact works, step by step">
+                <button class="step-tab is-active" id="step-tab-1" role="tab" aria-selected="true" aria-controls="step-panel-1" tabindex="0" data-step="find">
+                  <span class="step-tab-num">01</span>
+                  <span class="step-tab-label">Find</span>
+                  <span class="step-tab-progress" aria-hidden="true"></span>
+                </button>
+                <button class="step-tab" id="step-tab-2" role="tab" aria-selected="false" aria-controls="step-panel-2" tabindex="-1" data-step="nearby">
+                  <span class="step-tab-num">02</span>
+                  <span class="step-tab-label">Nearby</span>
+                  <span class="step-tab-progress" aria-hidden="true"></span>
+                </button>
+                <button class="step-tab" id="step-tab-3" role="tab" aria-selected="false" aria-controls="step-panel-3" tabindex="-1" data-step="approach">
+                  <span class="step-tab-num">03</span>
+                  <span class="step-tab-label">Approach</span>
+                  <span class="step-tab-progress" aria-hidden="true"></span>
+                </button>
+                <button class="step-tab" id="step-tab-4" role="tab" aria-selected="false" aria-controls="step-panel-4" tabindex="-1" data-step="parked">
+                  <span class="step-tab-num">04</span>
+                  <span class="step-tab-label">Parked</span>
+                  <span class="step-tab-progress" aria-hidden="true"></span>
+                </button>
+              </div>
+
+              <div class="step-panels">
+                <div class="step-panel is-active" id="step-panel-1" role="tabpanel" aria-labelledby="step-tab-1" tabindex="0">
+                  <h3>Ask for a spot.</h3>
+                  <p>Open ParkPact and tap <strong>Find parking</strong>. It watches the blocks inside your search radius for spots other drivers are about to leave. Leaving instead? One tap tells nearby drivers your spot is opening.</p>
+                </div>
+                <div class="step-panel" id="step-panel-2" role="tabpanel" aria-labelledby="step-tab-2" tabindex="0" hidden>
+                  <h3>See what’s open. Claim it.</h3>
+                  <p>Open spots appear on the live map inside your search radius. Pick one, check the drive and walk, and claim it. One tap holds the spot for you; the exact curb stays private until you’re close.</p>
+                </div>
+                <div class="step-panel" id="step-panel-3" role="tabpanel" aria-labelledby="step-tab-3" tabindex="0" hidden>
+                  <h3>Follow the glow.</h3>
+                  <p>Turn-by-turn guidance takes you to the block. About 150 meters out, the map tilts into a 3D street view and the open gap glows green, so you know exactly where to stop.</p>
+                </div>
+                <div class="step-panel" id="step-panel-4" role="tabpanel" aria-labelledby="step-tab-4" tabindex="0" hidden>
+                  <h3>Park. Confirm. Pass it on.</h3>
+                  <p>Confirm the handoff once you’re parked and the driver who freed the spot earns <strong>+10 helper points</strong>. Your saved spot then watches for street cleaning, times your meter and walks you back later.</p>
+                </div>
+              </div>
+
+              <div class="steps-actions">
+                <a class="btn btn-primary" href="https://parking-app-chz.pages.dev/" target="_blank" rel="noopener noreferrer" data-app-link>
+                  Open ParkPact <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg><span class="sr-only"> (opens in a new tab)</span>
+                </a>
+                <a class="text-link text-link--light" href="https://kas-design-preview.parking-app-chz.pages.dev/design-preview/" target="_blank" rel="noopener noreferrer">
+                  Open the design preview <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg><span class="sr-only"> (opens in a new tab)</span>
+                </a>
+              </div>
+              <p class="steps-disclaimer">Sample names and places. Experience shown follows the ParkPact design preview; features and availability vary by build and city.</p>
+            </div>
+          </div>
+
+          <!-- Any car welcome -->
+          <aside class="any-car" aria-labelledby="any-car-title" data-reveal>
+            <div class="any-car-mark" aria-hidden="true">
+              <svg class="icon"><use href="#i-car"></use></svg>
+            </div>
+            <div class="any-car-copy">
+              <p class="any-car-kicker">For every driveway, not just the future ones</p>
+              <h3 id="any-car-title">No Tesla? <em>No problem.</em></h3>
+              <p>ParkPact doesn’t ask your car to be clever. The phone in your pocket does the work — so a Honda Pilot, an old Nissan, a lease, a rental or the car you’re borrowing all get the same one-tap head start.</p>
+            </div>
+            <ul class="any-car-list" aria-label="What ParkPact does not need">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> No sensors</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> No hardware</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> No connected car</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> No app-store detour</li>
+            </ul>
+          </aside>
+
+          <!-- Features bento -->
+          <div class="features" id="features">
+            <div class="features-head" data-reveal>
+              <div>
+                <p class="eyebrow eyebrow--light">More than a finder</p>
+                <h3 class="features-title">Small app. <em>Whole lot of backup.</em></h3>
+              </div>
+              <p class="features-dek">Find parking is the start. ParkPact stays useful from the first tap to the walk back.</p>
+            </div>
+            <div class="bento">
+              <article class="bento-card bento-card--wide" data-reveal>
+                <span class="bento-ico" aria-hidden="true"><svg class="icon"><use href="#i-map"></use></svg></span>
+                <h4>Live nearby spots</h4>
+                <p>Find parking watches open spots inside your search radius and plots them on a live map, with driver dots during an active handoff.</p>
+                <span class="bento-tag">See what’s open while there’s still time to turn.</span>
+              </article>
+              <article class="bento-card" data-reveal>
+                <span class="bento-ico" aria-hidden="true"><svg class="icon"><use href="#i-leave"></use></svg></span>
+                <h4>One-tap leaving</h4>
+                <p>Tap “I’m leaving,” choose now, 2 minutes or 5 minutes, and post your opening. A nearby driver can claim it.</p>
+                <span class="bento-tag">Turn your departure into someone’s open spot.</span>
+              </article>
+              <article class="bento-card bento-card--green" data-reveal>
+                <span class="bento-ico" aria-hidden="true"><svg class="icon"><use href="#i-route"></use></svg></span>
+                <h4>Follow the green gap</h4>
+                <p>Turn-by-turn guidance leads the way. About 150 meters out, the map tilts into a 3D street view and your open gap glows green.</p>
+                <span class="bento-tag">The spot stops being a guess. It becomes a destination.</span>
+              </article>
+              <article class="bento-card" data-reveal>
+                <span class="bento-ico" aria-hidden="true"><svg class="icon"><use href="#i-shield"></use></svg></span>
+                <h4>A handoff you can trust</h4>
+                <p>Claiming a spot locks it to you, and every handoff ends with a release or confirm. No double claims, no claiming your own spot.</p>
+                <span class="bento-tag">One spot. One claim.</span>
+              </article>
+              <article class="bento-card" data-reveal>
+                <span class="bento-ico" aria-hidden="true"><svg class="icon"><use href="#i-spark"></use></svg></span>
+                <h4>Helping that adds up</h4>
+                <p>Confirmed handoffs earn the driver who freed the spot helper points, and streaks keep the good-neighbor habit going.</p>
+                <span class="bento-tag">Do your block a solid. Get credit for it.</span>
+              </article>
+              <article class="bento-card bento-card--wide" data-reveal>
+                <span class="bento-ico" aria-hidden="true"><svg class="icon"><use href="#i-bell"></use></svg></span>
+                <h4>Parked, and looked after</h4>
+                <p>Save where you parked to get street-cleaning move-by alerts, keep a meter timer and find your way back with a walking route.</p>
+                <span class="bento-tag">ParkPact keeps watching the clock while you get on with your day.</span>
+              </article>
+            </div>
+            <p class="features-note" data-reveal>Works in your browser as an installable PWA — no app-store detour. Built mobile-first for tight curbs and short windows. <a href="https://parking-app-chz.pages.dev/" target="_blank" rel="noopener noreferrer" data-app-link>Open ParkPact <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg><span class="sr-only"> (opens in a new tab)</span></a></p>
+          </div>
+
+          <!-- The $3 Hold -->
+          <div class="hold-block" id="paid-hold" aria-labelledby="hold-block-title" data-reveal>
+            <div class="hold-block-head">
+              <div>
+                <p class="eyebrow eyebrow--light hold-block-eyebrow"><span class="future-badge future-badge--dev"><i aria-hidden="true"></i> In development</span> Next up for ParkPact</p>
+                <h3 class="hold-block-title" id="hold-block-title">The $3 Hold. <em>Five minutes free, then three dollars to hold.</em></h3>
+              </div>
+              <p class="hold-block-dek">A driver leaving taps “I’ll hold it.” A nearby driver taps “I’m coming.” Quick handoffs cost nothing. Run late and <strong>$3 keeps the spot waiting</strong> — with $2.40 going to the neighbor who held it. If nobody confirms by 10:00, the hold auto-releases and the spot returns to the map.</p>
+            </div>
+
+            <div class="hold-showcase">
+              <div class="hold-art-card">
+                <img src="assets/art/paid-hold.svg" width="800" height="600" alt="A waiting car in a glowing parking bay beside a large three-dollar coin, with 80 percent of the ring going to the driver holding the spot and 20 percent to ParkPact." loading="lazy">
+                <div class="hold-art-caption">
+                  <span class="future-badge future-badge--dev"><i aria-hidden="true"></i> $3 hold · $2.40 waits · $0.60 ParkPact</span>
+                  <p>Quick drivers keep their money. Late drivers pay for the favor. Patient neighbors earn real cash for waiting.</p>
+                </div>
+              </div>
+
+              <!-- Paid hold simulator -->
+              <div class="hold-sim" id="hold-sim" data-phase="free">
+                <div class="hold-sim-head">
+                  <div>
+                    <p class="hold-sim-kicker">Try the hold</p>
+                    <h4 class="hold-sim-title" id="hold-title">A spot is being held for Maya.</h4>
+                  </div>
+                  <div class="hold-people" aria-hidden="true">
+                    <span class="hold-person hold-person--holder">J</span>
+                    <span class="hold-person-line"></span>
+                    <span class="hold-person hold-person--arriver">M</span>
+                  </div>
+                </div>
+
+                <div class="hold-timeline">
+                  <div class="hold-track" aria-hidden="true">
+                    <span class="hold-seg hold-seg--free"><i>Free window</i><b>0–5 min</b></span>
+                    <span class="hold-seg hold-seg--paid"><i>Paid hold · $3</i><b>5–10 min</b></span>
+                  </div>
+                  <input class="range hold-range" type="range" id="hold-time" min="0" max="10" step="0.5" value="3" aria-label="Minutes into the hold" aria-describedby="hold-note">
+                  <div class="hold-scale" aria-hidden="true">
+                    <span><b>0:00</b> hold starts</span>
+                    <span><b>5:00</b> paid unlocks</span>
+                    <span><b>10:00</b> auto-release</span>
+                  </div>
+                </div>
+
+                <div class="hold-readout">
+                  <div class="hold-status">
+                    <p class="hold-clock-row"><span class="hold-clock" id="hold-clock">3:00</span><span class="hold-state-pill" id="hold-pill">Free hold</span></p>
+                    <p class="hold-summary" id="hold-summary">Maya is on her way. If she confirms before 5:00, nobody pays — quick handoffs stay free.</p>
+                  </div>
+                  <div class="hold-receipt" id="hold-receipt">
+                    <span class="hold-receipt-tag">Free handoff</span>
+                    <div class="hold-receipt-row"><span>Maya pays</span><strong>$0</strong></div>
+                    <p class="hold-receipt-note">Jordan earns thanks and helper points for holding the spot.</p>
+                  </div>
+                </div>
+
+                <div class="hold-sim-actions">
+                  <div class="hold-scenarios" role="group" aria-label="Try a hold scenario">
+                    <button class="hold-chip is-active" type="button" data-hold-scenario="quick" data-time="3" aria-pressed="true">Quick · 3 min</button>
+                    <button class="hold-chip" type="button" data-hold-scenario="paid" data-time="7" aria-pressed="false">Taking longer · 7 min</button>
+                    <button class="hold-chip" type="button" data-hold-scenario="noshow" data-time="10" aria-pressed="false">No-show · 10 min</button>
+                  </div>
+                  <button class="hold-confirm" id="hold-confirm" type="button">Confirm arrival</button>
+                </div>
+                <p class="hold-note" id="hold-note">Example pricing: $3 hold, 80% to the driver holding the spot, 20% to ParkPact. Drag the slider to test the handoff. Paid holds are in development, not live in the app yet.</p>
+                <p class="sr-only" id="hold-live" role="status" aria-live="polite" aria-atomic="true"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 TIME REBATE -->
+      <section class="section rebate" id="time" aria-labelledby="time-title">
+        <div class="container">
+          <div class="section-head rebate-head" data-reveal>
+            <p class="eyebrow"><span class="eyebrow-num">04</span> The time rebate</p>
+            <h2 class="section-title section-title--xl" id="time-title">What would you do with <em>the minutes you get back?</em></h2>
+            <p class="section-dek">Searching for parking is a quiet tax on your life. Move the sliders to see what it costs you in a year — and what half of it back could look like.</p>
+          </div>
+
+          <div class="rebate-card" data-reveal>
+            <div class="rebate-controls">
+              <div class="rebate-presets" role="group" aria-label="Choose a parking habit">
+                <button class="preset-chip" type="button" data-preset="errands" data-min="4" data-freq="2">Quick errands</button>
+                <button class="preset-chip is-active" type="button" data-preset="weekly" data-min="8" data-freq="5">Weekly routine</button>
+                <button class="preset-chip" type="button" data-preset="commuter" data-min="12" data-freq="10">Daily commuter</button>
+              </div>
+
+              <div class="slider-block">
+                <div class="slider-head">
+                  <label for="rebate-minutes">Minutes you spend searching each time</label>
+                  <output class="slider-value" id="minutes-out" for="rebate-minutes">8 min</output>
+                </div>
+                <input class="range" type="range" id="rebate-minutes" min="2" max="30" step="1" value="8" aria-describedby="rebate-math">
+                <div class="range-scale" aria-hidden="true"><span>2 min</span><span>30 min</span></div>
+              </div>
+
+              <div class="slider-block">
+                <div class="slider-head">
+                  <label for="rebate-frequency">Times a week you park somewhere busy</label>
+                  <output class="slider-value" id="frequency-out" for="rebate-frequency">5×</output>
+                </div>
+                <input class="range" type="range" id="rebate-frequency" min="1" max="14" step="1" value="5" aria-describedby="rebate-math">
+                <div class="range-scale" aria-hidden="true"><span>Once a week</span><span>Twice a day</span></div>
+              </div>
+
+              <p class="rebate-math" id="rebate-math"><span id="rebate-equation">8 min × 5 parks a week × 52 weeks = 34.7 hours spent searching a year.</span> <span>If ParkPact cuts that search in half:</span></p>
+            </div>
+
+            <div class="rebate-result">
+              <div class="rebate-result-glow" aria-hidden="true"></div>
+              <p class="rebate-result-eyebrow">Time you could get back</p>
+              <p class="rebate-main"><span id="rebate-main">17.3</span><span class="rebate-main-unit" id="rebate-main-unit">hrs</span><span class="rebate-main-period">a year</span></p>
+              <p class="rebate-payoff" id="rebate-payoff">That’s 17 dinners with the people you love — or 4 Saturday mornings that belong to you again.</p>
+              <div class="rebate-equivs">
+                <div class="rebate-equiv">
+                  <span class="rebate-equiv-ico" aria-hidden="true"><svg class="icon"><use href="#i-heart"></use></svg></span>
+                  <strong id="rebate-eq-dinners">17.3</strong>
+                  <span>dinners together</span>
+                </div>
+                <div class="rebate-equiv">
+                  <span class="rebate-equiv-ico" aria-hidden="true"><svg class="icon"><use href="#i-clock"></use></svg></span>
+                  <strong id="rebate-eq-mornings">4.3</strong>
+                  <span>Saturday mornings</span>
+                </div>
+                <div class="rebate-equiv">
+                  <span class="rebate-equiv-ico" aria-hidden="true"><svg class="icon"><use href="#i-spark"></use></svg></span>
+                  <strong id="rebate-eq-days">1.1</strong>
+                  <span>waking days</span>
+                </div>
+              </div>
+              <p class="rebate-disclaimer">Illustrative math, not a promise of results. Half of the time you spend searching is returned; 1 dinner = 1 hour, 1 Saturday morning = 4 hours, 1 waking day = 16 hours.</p>
+              <p class="sr-only" id="rebate-live" role="status" aria-live="polite" aria-atomic="true"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 EARN WITH YOUR SPACE -->
+      <section class="section earn" id="earn" aria-labelledby="earn-title">
+        <div class="container">
+          <div class="section-head earn-head" data-reveal>
+            <p class="eyebrow"><span class="eyebrow-num">05</span> Earn with your space</p>
+            <h2 class="section-title section-title--xl" id="earn-title">Your empty space is <em>money on the table.</em></h2>
+            <p class="section-dek">A driveway. A church hall lot. An office car park after 5. If it sits empty, ParkPact can turn a few hours into income. <strong>You set the hours and the price — you keep 73% of every booking.</strong></p>
+            <div class="earn-badges" aria-label="Host benefits">
+              <span class="earn-badge"><svg class="icon" aria-hidden="true"><use href="#i-coin"></use></svg> You keep 73%</span>
+              <span class="earn-badge"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg> Paid every Friday</span>
+              <span class="earn-badge"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg> Text ON / OFF — no app</span>
+              <span class="earn-badge earn-badge--violet"><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg> Founding host guarantee</span>
+            </div>
+          </div>
+
+          <div class="earn-layout">
+            <div class="earn-calc" data-reveal>
+              <div class="earn-calc-head">
+                <div>
+                  <p class="earn-kicker">Try the host calculator</p>
+                  <h3>How much could your space earn?</h3>
+                </div>
+                <span class="earn-calc-ico" aria-hidden="true"><svg class="icon"><use href="#i-coin"></use></svg></span>
+              </div>
+
+              <div class="earn-presets" role="group" aria-label="Choose a space type">
+                <button class="earn-chip is-active" type="button" data-earn-preset data-price="10" data-bookings="14" aria-pressed="true">Weekday driveway</button>
+                <button class="earn-chip" type="button" data-earn-preset data-price="25" data-bookings="4" aria-pressed="false">Event-night driveway</button>
+                <button class="earn-chip" type="button" data-earn-preset data-price="12" data-bookings="30" aria-pressed="false">Church / club lot</button>
+                <button class="earn-chip" type="button" data-earn-preset data-price="14" data-bookings="20" aria-pressed="false">Office / shop lot</button>
+              </div>
+
+              <div class="earn-slider-block slider-block">
+                <div class="slider-head">
+                  <label for="earn-price">What you charge per booking</label>
+                  <output class="slider-value earn-value" id="earn-price-out" for="earn-price">$10</output>
+                </div>
+                <input class="range earn-range" type="range" id="earn-price" min="5" max="40" step="1" value="10" aria-describedby="earn-math">
+                <div class="range-scale" aria-hidden="true"><span>$5 — a couple of hours</span><span>$40 — event night</span></div>
+              </div>
+
+              <div class="earn-slider-block slider-block">
+                <div class="slider-head">
+                  <label for="earn-bookings">Bookings or spots you expect a month</label>
+                  <output class="slider-value earn-value" id="earn-bookings-out" for="earn-bookings">14</output>
+                </div>
+                <input class="range earn-range" type="range" id="earn-bookings" min="1" max="60" step="1" value="14" aria-describedby="earn-math">
+                <div class="range-scale" aria-hidden="true"><span>1 a month</span><span>60 a month</span></div>
+              </div>
+
+              <p class="earn-math" id="earn-math">$10 × 14 bookings = <strong>$140</strong> a month. You keep <strong>73%</strong> — about <strong>$102</strong>.</p>
+            </div>
+
+            <div class="earn-result" data-reveal>
+              <div class="earn-result-glow" aria-hidden="true"></div>
+              <p class="earn-result-eyebrow">Your space could earn about</p>
+              <p class="earn-result-main"><span id="earn-monthly">$102</span><span class="earn-result-period">a month</span></p>
+              <p class="earn-result-year">That's <strong id="earn-yearly">$1,226</strong> a year — from space that's already there.</p>
+              <div class="earn-result-split">
+                <div><span>You keep (73%)</span><strong id="earn-keep">$102</strong></div>
+                <div><span>ParkPact keeps (27%)</span><strong id="earn-fee">$38</strong></div>
+              </div>
+              <div class="earn-result-actions">
+                <a class="btn btn-primary earn-result-btn" href="#host-list">Become a founding host <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
+                <span class="earn-result-note">No app needed · set up in 3 minutes</span>
+              </div>
+              <p class="earn-disclaimer">Illustrative math based on your price and bookings, with hosts keeping 73%. Actual earnings depend on demand, hours and bookings.</p>
+              <p class="sr-only" id="earn-live" role="status" aria-live="polite" aria-atomic="true"></p>
+            </div>
+          </div>
+
+          <div class="earn-types" data-reveal>
+            <article class="earn-type">
+              <span class="earn-type-ico" aria-hidden="true"><svg class="icon"><use href="#i-car"></use></svg></span>
+              <h4>Driveways</h4>
+              <p>Empty while you're at work or out for the evening. List it for a couple of hours, a weekday, or an event night.</p>
+              <span class="earn-type-tag">$5–$15 for a few hours · $15–$40 on event nights</span>
+            </article>
+            <article class="earn-type">
+              <span class="earn-type-ico" aria-hidden="true"><svg class="icon"><use href="#i-calendar"></use></svg></span>
+              <h4>Churches &amp; club lots</h4>
+              <p>Big lots that sit empty midweek and on Saturday afternoons. Open them when services and events aren't on.</p>
+              <span class="earn-type-tag">$5–$15 a session · $300–$1,500 an event</span>
+            </article>
+            <article class="earn-type">
+              <span class="earn-type-ico" aria-hidden="true"><svg class="icon"><use href="#i-map"></use></svg></span>
+              <h4>Offices &amp; shop lots</h4>
+              <p>Empty after 5pm, on weekends and on closed days. Turn the lot on when the team has gone home.</p>
+              <span class="earn-type-tag">$8–$20 a session · evenings &amp; weekends</span>
+            </article>
+            <article class="earn-type">
+              <span class="earn-type-ico" aria-hidden="true"><svg class="icon"><use href="#i-spark"></use></svg></span>
+              <h4>Event nights</h4>
+              <p>Near a stadium, arena, theatre or festival? Your empty space is a short walk from the gate.</p>
+              <span class="earn-type-tag">$15–$40 a spot · one night at a time</span>
+            </article>
+          </div>
+
+          <div class="earn-how">
+            <ol class="earn-steps" aria-label="How hosting works" data-reveal>
+              <li>
+                <span class="earn-step-num">01</span>
+                <div>
+                  <h3>Tell us about your space</h3>
+                  <p>Send the address, a photo, the hours it's free and the price you want. We check you're allowed to list it — owner, landlord or HOA — and add a small QR sign.</p>
+                </div>
+              </li>
+              <li>
+                <span class="earn-step-num">02</span>
+                <div>
+                  <h3>Text ON when it's free</h3>
+                  <p>When you're away or closed, text something like <strong>ON 6–11PM 3 SPOTS $10</strong>. When you need it back, text <strong>OFF</strong>. No app, no calendar to manage.</p>
+                </div>
+              </li>
+              <li>
+                <span class="earn-step-num">03</span>
+                <div>
+                  <h3>Get paid every Friday</h3>
+                  <p>Drivers book and pay in ParkPact. You keep 73% of every booking and get paid by Stripe every Friday, with a simple earnings statement. Founding hosts get a minimum-earnings guarantee.</p>
+                </div>
+              </li>
+            </ol>
+
+            <aside class="earn-invite" id="host-list" aria-labelledby="host-list-title" data-reveal>
+              <p class="eyebrow eyebrow--light earn-invite-eyebrow">Founding hosts wanted</p>
+              <h3 id="host-list-title">This is your chance to <em>make money through ParkPact.</em></h3>
+              <p class="earn-invite-dek">The first 30 hosts in each launch zone get a minimum-earnings guarantee. No cost to list, no long contract, cancel by text.</p>
+              <form class="host-form" id="host-form" novalidate>
+                <div class="host-form-row">
+                  <label for="host-name">Your name</label>
+                  <input id="host-name" name="name" type="text" autocomplete="name" placeholder="Greta" required>
+                </div>
+                <div class="host-form-row">
+                  <label for="host-contact">Email or phone</label>
+                  <input id="host-contact" name="contact" type="text" autocomplete="email" placeholder="you@example.com or phone" required>
+                </div>
+                <div class="host-form-row">
+                  <label for="host-space">What do you have?</label>
+                  <select id="host-space" name="space">
+                    <option>Driveway</option>
+                    <option>Church or club lot</option>
+                    <option>Office or shop lot</option>
+                    <option>Event-night space</option>
+                    <option>Something else</option>
+                  </select>
+                </div>
+                <div class="host-form-row">
+                  <label for="host-area">Neighbourhood or street</label>
+                  <input id="host-area" name="area" type="text" placeholder="Elm St, near the arena" required>
+                </div>
+                <button class="btn btn-block" type="submit">Join the founding host list <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></button>
+                <p class="host-form-note">Concept form — saves on this device only while we set up host onboarding. No spam.</p>
+                <p class="host-form-success" id="host-form-success" hidden>You're on the list, <strong id="host-success-name">friend</strong>. We'll be in touch about your <span id="host-success-space">driveway</span> near <span id="host-success-area">your street</span>.</p>
+              </form>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- MANIFESTO -->
+      <section class="manifesto" id="manifesto" aria-labelledby="manifesto-title">
+        <div class="container">
+          <div class="manifesto-card" data-reveal>
+            <div class="manifesto-pattern" aria-hidden="true"></div>
+            <div class="manifesto-copy">
+              <p class="eyebrow eyebrow--light">The ParkPact manifesto</p>
+              <h2 class="manifesto-title" id="manifesto-title">Nobody grew up dreaming of <em>circling the block.</em></h2>
+              <p class="manifesto-text">You came to the city for the dinners, the detours and the people who save you a seat — not for laps around the same three blocks. So we’re making parking as easy as pressing a button: one driver taps “I’m leaving,” another gets a real heads-up, and your minutes go back to family, friends and the rest of your life.</p>
+              <p class="manifesto-kicker">The future of parking is less searching, <em>more living.</em></p>
+              <div class="manifesto-actions">
+                <a class="btn btn-cream btn-large" href="https://parking-app-chz.pages.dev/" target="_blank" rel="noopener noreferrer" data-app-link>
+                  Open ParkPact <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg><span class="sr-only"> (opens in a new tab)</span>
+                </a>
+                <a class="btn btn-outline-light btn-large" href="#app">See how it works <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></a>
+              </div>
+            </div>
+            <div class="manifesto-signoff" aria-hidden="true">
+              <img src="assets/parkpact-icon.svg" width="72" height="72" alt="">
+              <span>Tap once.<br>Find parking.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section faq" id="faq" aria-labelledby="faq-title">
+        <div class="container faq-layout">
+          <div class="faq-aside" data-reveal>
+            <p class="eyebrow"><span class="eyebrow-num">06</span> Good to know</p>
+            <h2 class="section-title" id="faq-title">Questions? <em>Straight answers.</em></h2>
+            <p class="section-dek">How it works, what it needs from you, and what it can’t promise yet.</p>
+            <a class="faq-cta" href="https://parking-app-chz.pages.dev/" target="_blank" rel="noopener noreferrer" data-app-link>
+              <span class="faq-cta-eye">Ready when you are</span>
+              <span class="faq-cta-title">Open ParkPact <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg><span class="sr-only"> (opens in a new tab)</span></span>
+            </a>
+          </div>
+
+          <div class="faq-list" data-reveal>
+            <details class="faq-item" open>
+              <summary><span>Is ParkPact free — and do I need to sign up for this website?</span><i aria-hidden="true"></i></summary>
+              <div class="faq-answer"><p>Yes. ParkPact is free to use, and this site never asks you to sign up. No form, no email wall, no password — just open the page and explore. The live app handles sign-in separately and may ask you to create an account before you use it.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span>How does it find spots?</span><i aria-hidden="true"></i></summary>
+              <div class="faq-answer"><p>Drivers tell drivers. When someone nearby taps “I’m leaving,” ParkPact passes that signal along so you know a spot may be opening up and can head that way. It doesn’t scan the street with secret sensors or hold a bay for you — so a spot isn’t guaranteed to still be free when you arrive.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span>What is “I’m leaving”?</span><i aria-hidden="true"></i></summary>
+              <div class="faq-answer"><p>The simplest favor one driver can do another. When you’re about to pull out, tap “I’m leaving” to let nearby drivers know a spot is opening on your block. Choose now, 2 minutes or 5 minutes. If a nearby driver says they’re coming, you can also choose to hold the spot while they head over — the first five minutes are free. Only tap when you’re really going: every honest signal keeps the map worth trusting.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span>How does a paid hold work?</span><i aria-hidden="true"></i></summary>
+              <div class="faq-answer"><p>It’s a fair trade for waiting. A driver leaving agrees to hold the spot, and a nearby driver taps “I’m coming.” If they confirm within five minutes, the handoff is free and nobody pays. After 5:00 the hold becomes paid: the arriving driver pays $3, the driver holding the spot earns $2.40 (80%), and ParkPact keeps $0.60 (20%). If nobody confirms by 10:00, the hold auto-releases and the spot returns to the map — nobody pays. Example pricing shown; paid holds are in development and not live in the app yet.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span>Does it work outside cities — or everywhere?</span><i aria-hidden="true"></i></summary>
+              <div class="faq-answer"><p>It’s built for busy city blocks, but it isn’t fenced in by a city limit. ParkPact’s reach is people-powered: it can help wherever enough drivers are using it, and in a quiet neighborhood with nobody else on the app, there may be no signals to show yet. Open it wherever you are and see what’s live nearby.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span>What happens to my location?</span><i aria-hidden="true"></i></summary>
+              <div class="faq-answer"><p>Your location makes the map local. ParkPact uses it to show spots opening nearby and to point your “I’m leaving” signal to nearby drivers. Your browser or device asks permission before sharing it, and you can browse this site without sharing anything. The one-tap simulator runs without GPS at all.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span>Is this the future — or what works today?</span><i aria-hidden="true"></i></summary>
+              <div class="faq-answer"><p>Both, and we’ll be clear about which is which. One-tap Find, “I’m leaving,” live nearby spots, guidance to the spot, helper points and move-by alerts are part of ParkPact today. The $3 Hold — free for five minutes, then a paid hold split 80/20 with the driver who waits — is in development now. Until it ships, the simulator on this page is a preview, not a live feature.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span>Do I need a Tesla or a “connected” car?</span><i aria-hidden="true"></i></summary>
+              <div class="faq-answer"><p>No. ParkPact isn’t built on car hardware. The phone in your pocket does the work, so a Honda Pilot, an older Nissan, a lease, a rental or a borrowed car all count. If it parks, ParkPact works.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span>Can I make money with my driveway or parking lot?</span><i aria-hidden="true"></i></summary>
+              <div class="faq-answer"><p>Yes — if you have a driveway, church or club lot, office or shop lot that sits empty for parts of the day, you can list it on ParkPact. You set the hours and the price; you keep 73% of every booking and ParkPact keeps 27%. Drivers book and pay in the app, you text ON and OFF when the space is free, and payouts go to you every Friday by Stripe. The first 30 hosts in each launch zone are eligible for a founding-host minimum-earnings guarantee. Hosting is rolling out zone by zone alongside the app — join the founding host list on this page and we'll set you up.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span>How much can I charge — and how long can someone park?</span><i aria-hidden="true"></i></summary>
+              <div class="faq-answer"><p>You choose. List a driveway for a couple of hours ($5–$15), a weekday while you're at work, or an event night near a venue ($15–$40). Churches and lots can open for a few hours or a whole event ($5–$15 a session; event lots can earn $300–$1,500 a night, depending on spaces and demand). You set the hours, the number of spots and the price range — and you can cancel or go offline any time. Earnings shown on this page are illustrative estimates; parking taxes and rules vary by city.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span>Do I need an app or worry about strangers using my space?</span><i aria-hidden="true"></i></summary>
+              <div class="faq-answer"><p>No app needed — hosting runs by text message (ON 6–11PM 3 SPOTS $10 / OFF). Drivers book and pay in ParkPact, so you see their name, car and plate before they arrive. We verify hosts and drivers, carry platform liability and host protection insurance, and offer a refund-and-rebook guarantee if a booked space is blocked on arrival. You choose the hours and can block off any time. Listing is free; there's no long contract.</p></div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer" aria-labelledby="footer-title">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="brand brand--footer" href="#top" aria-label="ParkPact — back to top">
+              <img class="brand-mark" src="assets/parkpact-icon.svg" width="44" height="44" alt="">
+              <span class="brand-word" id="footer-title">ParkPact</span>
+            </a>
+            <p class="footer-tagline">Tap once. Find parking. Earn from your space.</p>
+            <p class="footer-desc">People-powered parking for anyone who'd rather be there already — and income for neighbors with an empty driveway or lot.</p>
+            <p class="footer-built"><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg> Built with Claude.</p>
+          </div>
+          <nav class="footer-nav" aria-label="Footer">
+            <div class="footer-col">
+              <h3>Use ParkPact</h3>
+              <a href="https://parking-app-chz.pages.dev/" target="_blank" rel="noopener noreferrer" data-app-link>Open ParkPact <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
+              <a href="#app">How it works</a>
+              <a href="#earn">Earn with your space</a>
+              <a href="https://kas-design-preview.parking-app-chz.pages.dev/design-preview/" target="_blank" rel="noopener noreferrer">Design preview <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
+            </div>
+            <div class="footer-col">
+              <h3>Explore</h3>
+              <a href="#problem">The last 100 meters</a>
+              <a href="#origin">Where it came from</a>
+              <a href="#paid-hold">The $3 Hold</a>
+              <a href="#time">The time rebate</a>
+            </div>
+            <div class="footer-col">
+              <h3>The details</h3>
+              <a href="#faq">Questions</a>
+              <a href="#faq">Free, no sign-up here</a>
+              <a href="#manifesto">Manifesto</a>
+              <a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></a>
+            </div>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p class="footer-note">ParkPact is people-powered, not a reservation service: spot availability depends on nearby drivers using the app and isn't guaranteed. The live app may require an account. Browsing this site is free with no sign-in required; the optional founding-host list is the only form. Private-space hosting is rolling out zone by zone and depends on hosts, hours and availability. Simulators and earnings examples are illustrative, not live data or guarantees.</p>
+          <p class="footer-legal">© 2026 ParkPact. Made for the people waiting for you.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "name": "ParkPact — The future of parking is one tap",
+  "short_name": "ParkPact",
+  "description": "People-powered parking for any car. Tap once to find a curb spot a driver is leaving.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5F1EC",
+  "theme_color": "#6B2FEB",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
