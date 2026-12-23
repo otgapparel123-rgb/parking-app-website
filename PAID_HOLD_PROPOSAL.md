@@ -78,6 +78,7 @@ No code has been written in `app/` or `supabase/` for this. This is the behavior
 7. **Cancel rules:** if Maya cancels at 6:00, does she pay anything? If Jordan must leave early, is Maya charged? (Proposal: nobody pays unless the handoff is confirmed.)
 8. **Free handoffs still earn helper points?** (Proposal: yes — keep free holds attractive too.)
 9. **Scope:** should the first release be native app only (`app/`), or also web (`mobile/`)?
+10. **Legal check — charging for public curb spots:** some cities may restrict charging for public street/curb spots (as opposed to private driveways and lots). Before charging a hold fee on public curb spots, check the local rules in each launch city and confirm whether The $3 Hold launches on all spots or starts with private-hosted spaces. (Added from the PR #52 gate review.)
 
 Once these are answered, the implementation can be split cleanly into a timer/state PR, a payments/payout PR, and a UI PR.
 
@@ -97,6 +98,7 @@ Once these are answered, the implementation can be split cleanly into a timer/st
 - [ ] Website story, design and copy are approved.
 - [ ] The $3 Hold mechanic (free 5:00 → paid $3 → auto-release 10:00) is approved in principle.
 - [ ] Price, free window, auto-release, split and payout approach are confirmed (or delegated back with answers).
+- [ ] Legal check done on charging for public curb spots in the launch city/cities.
 - [ ] Green light to implement in `app/` (and optionally `mobile/`) in a follow-up PR.
 
 **Website questions or fixes:** comment on the website PR in `charlesonogwu/parking-app` or reply in T3.
