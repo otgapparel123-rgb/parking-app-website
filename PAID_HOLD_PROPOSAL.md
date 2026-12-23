@@ -34,7 +34,7 @@ The $3 Hold turns that moment into a simple, fair contract.
 - **9:30** is still a paid hold.
 - **10:00** auto-releases; no charge.
 
-The copy on the site repeatedly says **example pricing** and **in development**, so nobody mistakes this for a live paid feature yet.
+The copy on the site repeatedly says **example pricing** and **proposed**, so nobody mistakes this for a live paid feature yet.
 
 ---
 

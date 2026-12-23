@@ -680,7 +680,7 @@
         receipt:
           '<span class="hold-receipt-tag">Auto-released</span>' +
           '<div class="hold-receipt-row"><span>Nobody pays</span><strong>$0</strong></div>' +
-          '<p class="hold-receipt-note">The spot disappears from the map at 10:00. No cash changes hands.</p>',
+          '<p class="hold-receipt-note">The hold ends at 10:00. No cash changes hands.</p>',
         confirm: "Restart the hold",
         live: "At 10 minutes, nobody confirmed. The hold auto-released; nobody pays and the spot returns to the map."
       };
@@ -843,7 +843,7 @@
   }
 
   /* ----------------------------------------------------------------------
-     Earn with your space — host earnings calculator + founding host list
+     Earn with your space — host earnings calculator + host sign-up demo (nothing is sent or saved)
      ---------------------------------------------------------------------- */
   const earnPrice = $("#earn-price");
   const earnBookings = $("#earn-bookings");
@@ -881,14 +881,14 @@
     if (earnBookingsOut) earnBookingsOut.textContent = String(bookings);
     const gross = price * bookings;
     const keep = gross * EARN_HOST_SHARE;
-    const fee = gross - keep;
+    const fee = gross - Math.round(keep);
     if (earnMonthly) earnMonthly.textContent = earnMoney(keep);
     if (earnYearly) earnYearly.textContent = earnMoney(keep * 12);
     if (earnKeep) earnKeep.textContent = earnMoney(keep);
     if (earnFee) earnFee.textContent = earnMoney(fee);
     if (earnMath) {
       earnMath.innerHTML =
-        "$" + price + " × " + bookings + " bookings = <strong>" + earnMoney(gross) + "</strong> a month. You keep <strong>73%</strong> — about <strong>" + earnMoney(keep) + "</strong>.";
+        "$" + price + " × " + bookings + " bookings = <strong>" + earnMoney(gross) + "</strong> a month. You’d keep <strong>73%</strong> — about <strong>" + earnMoney(keep) + "</strong>.";
     }
     earnPrice.setAttribute("aria-valuetext", price + " dollars per booking");
     earnBookings.setAttribute("aria-valuetext", bookings + " bookings per month");
@@ -899,7 +899,7 @@
     });
     if (announce && earnLive) {
       earnLive.textContent =
-        "At $" + price + " per booking and " + bookings + " bookings a month, you keep about " + earnMoney(keep) +
+        "At $" + price + " per booking and " + bookings + " bookings a month, you’d keep about " + earnMoney(keep) +
         " a month, or " + earnMoney(keep * 12) + " a year.";
     }
   }
@@ -925,22 +925,10 @@
       event.preventDefault();
       if (!hostForm.reportValidity()) return;
       const name = ($("#host-name") || {}).value || "";
-      const contact = ($("#host-contact") || {}).value || "";
-      const space = ($("#host-space") || {}).value || "";
-      const area = ($("#host-area") || {}).value || "";
       const success = $("#host-form-success");
       const successName = $("#host-success-name");
-      const successSpace = $("#host-success-space");
-      const successArea = $("#host-success-area");
       if (successName) successName.textContent = name.trim() || "neighbor";
-      if (successSpace) successSpace.textContent = space.toLowerCase() || "space";
-      if (successArea) successArea.textContent = area.trim() || "your street";
       if (success) success.hidden = false;
-      try {
-        window.localStorage.setItem("parkpact-host-interest", JSON.stringify({ name: name.trim(), contact: contact.trim(), space, area: area.trim() }));
-      } catch (error) {
-        /* private mode or storage unavailable — the confirmation still shows */
-      }
     });
   }
 

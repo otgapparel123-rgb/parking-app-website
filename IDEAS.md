@@ -67,7 +67,7 @@ Most “smart parking” ideas quietly assume the car is connected. ParkPact sho
 - Show the holder their earnings before they commit: “Hold 5+ minutes → earn $2.40.”
 - Keep the receipt human and transparent: “Maya paid $3.00 · Jordan earned $2.40 · ParkPact kept $0.60.”
 - Handle the edge cases: arriving driver cancels, holder has to leave early, spot is gone, payment fails. Always fall back to the next open spot and a free release.
-- Use example pricing on the website until final pricing and payments are live. Label the feature **“In development”**, not available now.
+- Use example pricing on the website until final pricing and payments are live. Label the feature **“Proposed”**, not available now.
 
 **Open questions for the task force:**
 - Is $3 the right default, or should the price vary by city, time and demand? Should it be a preset tip (e.g. $2 / $3 / $5) chosen by the arriving driver?
@@ -165,5 +165,5 @@ Use these as design north stars. Don’t put them in the app as “available now
 - Never say ParkPact guarantees a spot or “works everywhere” — it is people-powered and depends on nearby drivers.
 - Always distinguish **app today**, **in development**, **concept**, and **available now**.
 - Don’t call the car smart. Call the driver’s phone smart.
-- Paid holds are labeled **in development** and use **example pricing** until payments and payouts are live.
-- No paid gate on this website. No forms. No login. No tracking pixels.
+- Paid holds are labeled **proposed** and use **example pricing** until payments and payouts are live.
+- No paid gate on this website. No forms that collect data (the host sign-up is a demo that sends and saves nothing). No login. No tracking pixels.

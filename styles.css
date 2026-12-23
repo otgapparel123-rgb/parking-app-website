@@ -5577,7 +5577,7 @@ button {
   box-shadow: 0 14px 28px -14px rgba(62, 224, 143, 0.6);
 }
 .host-form .btn:hover { background: var(--green-bright); color: #06170f; }
-.host-form-note { margin: 0; font-size: 0.66rem; line-height: 1.45; color: rgba(255, 255, 255, 0.46); }
+.host-form-note { margin: 0; font-size: 0.8rem; line-height: 1.45; color: rgba(255, 255, 255, 0.86); }
 .host-form-success {
   margin: 2px 0 0; padding: 10px 12px; border-radius: 12px;
   background: rgba(11, 8, 24, 0.35); border: 1px solid rgba(62, 224, 143, 0.45);

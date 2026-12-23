@@ -19,7 +19,7 @@
 
 A fast, free, no-sign-in, zero-dependency marketing site that explains where ParkPact came from, shows the app in action, and paints a hopeful, ambitious picture of the future of parking. It is deliberately **more than an app landing page**: it is an interactive editorial experience.
 
-Browsing the site never requires an account, email, location or payment. Every primary CTA opens the live app in a new tab. The one-tap simulator is a clearly labelled concept demo that runs without GPS. The only form is an optional “founding host” list in the Earn section; its note explains that it saves on the device only (a concept form while host onboarding is built).
+Browsing the site never requires an account, email, location or payment. Every primary CTA opens the live app in a new tab. The one-tap simulator is a clearly labelled concept demo that runs without GPS. The only form is a host sign-up demo in the Earn section that sends and saves nothing, because hosting isn’t built.
 
 ### The story, section by section
 
@@ -28,13 +28,13 @@ Browsing the site never requires an account, email, location or payment. Every p
 | — | **Hero + one-tap simulator** | “Tap once. Find parking. Be home for dinner.” Press the oversized Find button and watch a 2-second simulated block scan reveal an open spot and “time reclaimed” (4 min 12 sec — one more bedtime story). |
 | 01 | **The last 100 meters** | The problem, with verified numbers: 17 hrs/year searching (U.S. average, INRIX 2017), 107 hrs in New York City, and about 30% of downtown traffic cruising for a curb spot (Shoup, 2007). |
 | 02 | **Where it came from** | The origin story: a small, familiar frustration → the founding question → a working app built in collaboration with Claude. |
-| 03 | **Meet ParkPact + any car band + The $3 Hold** | Four-step interactive phone demo (Find → Nearby → Approach → Parked), the inclusive promise “No Tesla? No problem.”, a bento of real app features, and **The $3 Hold** spotlight (in development) with its paid-hold simulator. |
+| 03 | **Meet ParkPact + any car band + The $3 Hold** | Four-step interactive phone demo (Find → Nearby → Approach → Parked), the inclusive promise “No Tesla? No problem.”, a bento of real app features, and **The $3 Hold** spotlight (proposed) with its paid-hold simulator. |
 | 04 | **The time rebate** | A live calculator that turns minutes lost searching into hours, dinners and Saturday mornings you could get back. |
-| 05 | **Earn with your space** | A host-earnings calculator for driveways, church/club lots, office/shop lots and event-night spaces: hosts keep 73% of each booking (ParkPact 27%), with presets, sliders and a “founding hosts wanted” interest list (optional, saved on-device as a concept form). |
+| 05 | **Earn with your space** | A host-earnings calculator for driveways, church/club lots, office/shop lots and event-night spaces: hosts keep 73% of each booking (ParkPact 27%), with presets, sliders and a host sign-up demo (sends and saves nothing). Labelled “Proposed, not available yet”. |
 | — | **Manifesto** | “Nobody grew up dreaming of circling the block.” |
 | 06 | **FAQ + footer** | Straight answers, including how paid holds work, how hosting works, and whether you need a connected car (you don’t), plus the final CTA. |
 
-The former “Horizons · future concepts” section (The Breathing Curb, Curb Relay, The Curbside Conductor, The 15-Minute Curb, The Dinner Clock) has been removed. The $3 Hold is the only future concept on the page and now lives inside the Meet ParkPact section.
+The former “Horizons · future concepts” section (The Breathing Curb, Curb Relay, The Curbside Conductor, The 15-Minute Curb, The Dinner Clock) has been removed. The $3 Hold (inside the Meet ParkPact section) and Earn with your space are the proposals on the page. Neither is built.
 
 ## Design
 
@@ -93,7 +93,6 @@ assets/
   parkpact-icon.svg         Inline brand mark
   fonts/                    DM Sans, Instrument Serif, DM Mono (self-hosted woff2)
   art/paid-hold.svg         The $3 Hold illustration
-work/                       Agent research/copy decks used while building (reference only)
 ```
 
 [`IDEAS.md`](IDEAS.md) is the companion brief for the app task force. It covers the “phone is the computer” inclusion principle, the paid-hold mechanic in detail, next-step app ideas (Block Circles, Street rules decoded, Time Ledger, trust, AI concierge, predicted leaving, Block Captain kits), metrics and guardrails.
@@ -105,7 +104,7 @@ work/                       Agent research/copy decks used while building (refer
 - **Time rebate calculator** — native range sliders, live outputs, three presets, transparent assumptions, `aria-valuetext` and debounced announcements. Outputs update for edge cases, e.g. 2 min × 1/week → 52 min back per year.
 - **The $3 Hold simulator** — inside the Meet ParkPact section (`#paid-hold`), drag the 0–10 minute slider or tap the Quick (3 min), Taking longer (7 min) and No-show (10 min) scenarios. Confirm arrival to see a free handoff (under 5:00), a paid hold (5:00–10:00: $3 → $2.40 holder / $0.60 ParkPact), or an auto-release at 10:00. Uses a polite live region and keyboard-friendly native range input.
 - **Mobile menu** — focus trap, Escape to close, body scroll lock, close-on-navigate.
-- **Earn calculator + host list** — native range sliders for price and monthly bookings, four space-type presets, a 73/27 host/platform split, live region announcements, and an optional host-interest form with validation and a friendly confirmation.
+- **Earn calculator + host list** — native range sliders for price and monthly bookings, four space-type presets, a 73/27 host/platform split, live region announcements, and a host sign-up demo form that sends and saves nothing.
 - **Ticker** — pause/play control (WCAG 2.2.2), pauses on hover/focus, static wrapped text under reduced motion.
 - **Motion** — reveal-on-scroll, stat count-up and floats all respect `prefers-reduced-motion`.
 - **No-JS resilience** — all content and the phone/static state are visible; only the enhancements need JavaScript.
@@ -117,7 +116,7 @@ work/                       Agent research/copy decks used while building (refer
 
 Both figures are averages with wide variation by city and block; the site says so. App feature descriptions follow the live app README and the design-preview notes. The 3D approach view and sample names/places come from the ParkPact design preview and are labelled as sample content.
 
-**Paid hold example pricing:** $3 per hold, split 80% ($2.40) to the driver holding the spot and 20% ($0.60) to ParkPact. First five minutes free; auto-release at 10:00 if nobody confirms. These figures are illustrative product design, not live pricing — the feature is labelled “In development.” The full mechanic and open questions are in [`IDEAS.md`](IDEAS.md).
+**Paid hold example pricing:** $3 per hold, split 80% ($2.40) to the driver holding the spot and 20% ($0.60) to ParkPact. First five minutes free; auto-release at 10:00 if nobody confirms. These figures are illustrative product design, not live pricing — the feature is labelled “Proposed.” The full mechanic and open questions are in [`IDEAS.md`](IDEAS.md).
 
 ## Accessibility & quality checks
 
@@ -135,7 +134,7 @@ Verified in Chrome via Puppeteer at 1440, 1280, 1024, 820, 768, 390, 360 and 320
 ## Credits
 
 - App, brand and design direction: ParkPact, built in collaboration with Claude.
-- Website copy, build and interactions: built in collaboration with Claude, incorporating research decks in `work/`.
+- Website copy, build and interactions: built in collaboration with Claude.
 - Icons from the ParkPact design preview (`parkpact-icon.svg`, `favicon.svg`, PNG icons).
 - Fonts: DM Sans, DM Mono and Instrument Serif under the SIL Open Font License.
 
