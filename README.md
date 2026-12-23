@@ -38,17 +38,15 @@ The former “Horizons · future concepts” section (The Breathing Curb, Curb R
 
 ## Design
 
-The visual language extends the ParkPact app design:
+The site wears the app's look, **Curb Sign** (`app/design/curb-sign.html`, tokens in `app/global.css`), so the website and the app read as one brand:
 
-- **Electric violet** `#6B2FEB` with a lighter `#9A6BFF` and deep `#3D0FA8`
-- **Signal green** `#3EE08F` for open spots, reclaimed time and “go”
-- **Warm off-white** `#F5F1EC` and near-black `#0B0A12`
-- **DM Sans** (variable, 100–1000) for heavy, tightly tracked display type
-- **Instrument Serif Italic** for the human, editorial lines (“Be home for dinner.”, “No problem.”)
-- **DM Mono** for tiny labels and evidence tags
-- Pill buttons, soft cards, the white **P.** with a green dot, self-hosted fonts
+- **The logo is the interlocking P** (Charles, 2026-12-22), black on light and light on dark, next to “parkpact” in lower case, as on the app's sign-in. `node app/scripts/build-app-icons.mjs` draws `assets/logo.svg`, `logo-light.svg`, `favicon.svg`, `parkpact-icon.svg` and the PNG icons from the one path in `app/src/brand/logo.json`. Don't edit them by hand.
+- **Black and white:** ink `#161616` on `#F6F6F4`, white cards; dark sections use the app's dark mode (`#121313`, `#1A1B1B`, text `#ECECEA`). Black buttons on light, light buttons on dark. No gradients, glows or sheen.
+- **Green only for parking:** curb green `#0B6B3E` (`#4CC38A` on dark) for open spots, the **P** sign and the curb plates. Red `#B42318` only for no-parking and cancel. Emphasised words are grey, not coloured.
+- **Curb plates** (`.plate`, `.ptag`): the app's street-sign signature, e.g. the hero's Find / Share / Meet and the green **P** pins on the demo maps.
+- **Type:** Public Sans (variable) for everything, Overpass for plates and the **P**, Overpass Mono for small labels. Calmer weights than before (600–700 for headlines), no italics.
 
-The site moves cream → ink → cream → ink → cream → purple → cream → ink so each chapter has its own energy while staying one brand.
+`assets/og-image.png` is the 1200×630 share card in the same look.
 
 ## Run it locally
 
@@ -88,10 +86,11 @@ robots.txt                  Search crawler allow-list
 _headers                    Security + cache headers for Pages hosts
 IDEAS.md                    Handoff to the app task force: inclusive, zero-hardware product ideas
 assets/
-  favicon.svg / icon-*.png  ParkPact P. brand icons
+  logo.svg / logo-light.svg The interlocking P, for light and dark backgrounds
+  favicon.svg / icon-*.png  The app icon (drawn by app/scripts/build-app-icons.mjs)
   og-image.png              1200×630 social share card
-  parkpact-icon.svg         Inline brand mark
-  fonts/                    DM Sans, Instrument Serif, DM Mono (self-hosted woff2)
+  parkpact-icon.svg         The app icon tile, used inside the demos
+  fonts/                    Public Sans, Overpass, Overpass Mono (self-hosted woff2)
   art/paid-hold.svg         The $3 Hold illustration
 ```
 
@@ -135,8 +134,8 @@ Verified in Chrome via Puppeteer at 1440, 1280, 1024, 820, 768, 390, 360 and 320
 
 - App, brand and design direction: ParkPact, built in collaboration with Claude.
 - Website copy, build and interactions: built in collaboration with Claude.
-- Icons from the ParkPact design preview (`parkpact-icon.svg`, `favicon.svg`, PNG icons).
-- Fonts: DM Sans, DM Mono and Instrument Serif under the SIL Open Font License.
+- Logo: the interlocking P by Charles; icons drawn from it by `app/scripts/build-app-icons.mjs`.
+- Fonts: Public Sans, Overpass and Overpass Mono under the SIL Open Font License (via Fontsource).
 
 ---
 
