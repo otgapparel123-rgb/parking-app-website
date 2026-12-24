@@ -4,7 +4,7 @@
 >
 > **One line:** Five minutes free. Three dollars to hold. Real money for the neighbor who saves your spot.
 >
-> **Where to try it:** https://otgapparel123-rgb.github.io/parking-app-website/ → scroll to **The $3 Hold** (inside section 03) → drag the 0–10 minute slider or tap **Quick · 3 min**, **Taking longer · 7 min**, **No-show · 10 min**.
+> **The simulator is no longer on the website** (the minimal page replaced it on 2026-12-23). It is in git at `2451906`, in `website/`. How it worked: https://otgapparel123-rgb.github.io/parking-app-website/ → scroll to **The $3 Hold** (inside section 03) → drag the 0–10 minute slider or tap **Quick · 3 min**, **Taking longer · 7 min**, **No-show · 10 min**.
 
 ---
 
@@ -34,7 +34,7 @@ The $3 Hold turns that moment into a simple, fair contract.
 - **9:30** is still a paid hold.
 - **10:00** auto-releases; no charge.
 
-The copy on the site repeatedly says **example pricing** and **proposed**, so nobody mistakes this for a live paid feature yet.
+The copy on the old site repeatedly said **example pricing** and **proposed**, so nobody mistook this for a live paid feature yet.
 
 ---
 
@@ -72,7 +72,7 @@ No code has been written in `app/` or `supabase/` for this. This is the behavior
 1. **Price:** is **$3** the right default for the first release? Flat everywhere, or city/time-based later?
 2. **Free window:** is **5:00** right? Longer for dense downtowns or accessible spots?
 3. **Auto-release:** is **10:00** the right maximum hold?
-4. **When is Maya charged?** Proposal shown on the site: the hold becomes *paid* at 5:00, and the $3 is captured on confirmed handoff. Alternative: authorize/charge at 5:00 to keep the paid hold, with no-show terms. Which do we want?
+4. **When is Maya charged?** Proposal shown on the old site: the hold becomes *paid* at 5:00, and the $3 is captured on confirmed handoff. Alternative: authorize/charge at 5:00 to keep the paid hold, with no-show terms. Which do we want?
 5. **Split:** is **80/20** ($2.40 / $0.60) the right starting split?
 6. **Payouts:** in-app wallet, instant transfer, or monthly payout? Any tax/legal steps for paying drivers in each market?
 7. **Cancel rules:** if Maya cancels at 6:00, does she pay anything? If Jordan must leave early, is Maya charged? (Proposal: nobody pays unless the handoff is confirmed.)
@@ -84,7 +84,9 @@ Once these are answered, the implementation can be split cleanly into a timer/st
 
 ---
 
-## 6. What is already built on the website
+## 6. What was built on the old website
+
+Removed from the site on 2026-12-23. All of it is in git at `2451906`, in `website/`.
 
 - **Interactive simulator** with free / paid / no-show scenarios, boundary-accurate outputs, live region for screen readers, keyboard-friendly native slider, and mobile layout down to 320 px.
 - **Illustration and receipts:** `assets/art/paid-hold.svg`; receipt lines showing exactly who pays and who earns.

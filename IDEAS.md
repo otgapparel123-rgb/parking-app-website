@@ -20,9 +20,9 @@ Most “smart parking” ideas quietly assume the car is connected. ParkPact sho
 - Accessibility is part of inclusion: large text, strong contrast, screen-reader labels, thumb-friendly controls, low-bandwidth loading and plain-language copy.
 - Trust is part of inclusion: a spot that someone posts should be a real signal, not a lottery ticket.
 
-**Website already says it:** “No Tesla? No problem.” band in the app section, trust strip “Any car counts,” FAQ “Do I need a Tesla or a ‘connected’ car?”, ticker “No Tesla required. Your Honda Pilot counts.”, and the “Any car. Zero hardware.” card in Next for the app.
+**The website said it until 2026-12-23:** “No Tesla? No problem.” band in the app section, trust strip “Any car counts,” FAQ “Do I need a Tesla or a ‘connected’ car?”, ticker “No Tesla required. Your Honda Pilot counts.”, and the “Any car. Zero hardware.” card in Next for the app.
 
-**The flagship paid-hold idea is now on the website:** “The $3 Hold” lives inside the Meet ParkPact section, with an interactive simulator and FAQ. The app task force should treat the numbers below as a starting design, not final pricing.
+**The flagship paid-hold idea was on the website until 2026-12-23** (in git at `2451906`): “The $3 Hold” lived inside the Meet ParkPact section, with an interactive simulator and FAQ. The app task force should treat the numbers below as a starting design, not final pricing.
 
 ---
 
@@ -122,7 +122,7 @@ A stranger’s “I’m leaving” is only useful if it’s true.
 
 ## 4. Further horizons — ideas beyond the site
 
-The website now keeps its spotlight on **The $3 Hold** inside the Meet ParkPact section (no separate Horizons section). These four concepts remain in the idea bank for future exploration:
+The website no longer shows these ideas. These four concepts remain in the idea bank for future exploration:
 
 - **Curb Relay** — verified handoffs chain down the block, so leaving a spot becomes a relay, not a loss.
 - **The Curbside Conductor** — an AI conductor coordinates deliveries, buses, residents and bikes in real time.
@@ -166,4 +166,4 @@ Use these as design north stars. Don’t put them in the app as “available now
 - Always distinguish **app today**, **in development**, **concept**, and **available now**.
 - Don’t call the car smart. Call the driver’s phone smart.
 - Paid holds are labeled **proposed** and use **example pricing** until payments and payouts are live.
-- No paid gate on this website. No forms that collect data (the host sign-up is a demo that sends and saves nothing). No login. No tracking pixels.
+- No paid gate on this website. No forms that collect data. No login. No tracking pixels.

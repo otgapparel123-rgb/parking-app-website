@@ -1,7 +1,7 @@
 {
-  "name": "ParkPact — The future of parking is one tap",
+  "name": "ParkPact",
   "short_name": "ParkPact",
-  "description": "People-powered parking for any car. Tap once to find a curb spot a driver is leaving.",
+  "description": "Pass your parking spot to the next driver.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

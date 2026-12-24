@@ -1,4 +1,2 @@
 User-agent: *
 Allow: /
-
-# ParkPact — people-powered parking for any car.
